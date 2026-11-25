@@ -1,0 +1,1146 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Audiosurf Tweaker — skins, skies, scripts and playlists for Audiosurf</title>
+<meta name="description" content="A desktop tweaker and an in-game plugin for Audiosurf: swap texture packs and block colors without restarts, fly under music-reactive shader skies, run Lua inside the game, and let playlists start each song for you. Free, open source, unmodified game.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#17181b">
+<link rel="canonical" href="https://audiosurf-tweaker.github.io/">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Audiosurf Tweaker">
+<meta property="og:title" content="Audiosurf Tweaker — Audiosurf, tuned to you">
+<meta property="og:description" content="Skins, music-reactive skies, Lua scripting and playlists for the 2008 original. No modded game files, no restarts, free and open source.">
+<meta property="og:url" content="https://audiosurf-tweaker.github.io/">
+<meta property="og:image" content="https://audiosurf-tweaker.github.io/assets/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Audiosurf Tweaker — Audiosurf, tuned to you">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Audiosurf Tweaker — Audiosurf, tuned to you">
+<meta name="twitter:description" content="Skins, music-reactive skies, Lua scripting and playlists for the 2008 original.">
+<meta name="twitter:image" content="https://audiosurf-tweaker.github.io/assets/img/og.jpg">
+
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/css/fonts.css" as="style">
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="preload" as="image" type="image/webp" fetchpriority="high"
+      href="assets/img/hero-1600.webp"
+      imagesrcset="assets/img/hero-960.webp 960w, assets/img/hero-1600.webp 1600w, assets/img/hero-2560.webp 2560w"
+      imagesizes="100vw">
+
+<script>
+  // Runs before first paint: the reveal animations must only hide content when
+  // JavaScript is actually available to un-hide it.
+  document.documentElement.classList.replace('no-js', 'js');
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Audiosurf Tweaker",
+  "applicationCategory": "GameApplication",
+  "operatingSystem": "Windows 10, Windows 11",
+  "description": "A desktop tweaker and an in-game plugin for Audiosurf: texture packs, block color palettes, playlists, hidden game settings, music-reactive skybox replacements and Lua scripting inside the game.",
+  "url": "https://audiosurf-tweaker.github.io/",
+  "downloadUrl": "https://github.com/Audiosurf-Tweaker/Audiosurf-Tweaker-Nightly/releases/latest",
+  "softwareVersion": "nightly",
+  "license": "https://opensource.org/licenses/MIT",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "screenshot": "https://audiosurf-tweaker.github.io/assets/img/hero-1600.jpg",
+  "sameAs": [
+    "https://github.com/Audiosurf-Tweaker",
+    "https://github.com/Audiosurf-Tweaker/Audiosurf-Tweaker"
+  ]
+}
+</script>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- ======================================================================
+     Icon sprite. Every icon on the page is a <use> of one of these, so the
+     markup stays readable and the paths live in exactly one place.
+     ====================================================================== -->
+<svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+  <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+    <path d="M12 3.5v11.2m0 0 4.3-4.3M12 14.7 7.7 10.4M4.6 19.6h14.8"/>
+  </symbol>
+  <symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+    <path d="M4 12h15m0 0-6-6m6 6-6 6"/>
+  </symbol>
+  <symbol id="i-arrow-up-right" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+    <path d="M7 17 17 7M9 7h8v8"/>
+  </symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+    <path d="m4.5 12.5 5 5 10-11"/>
+  </symbol>
+  <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+    <path d="M6 6l12 12M18 6 6 18"/>
+  </symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+    <path d="M3.5 7h17M3.5 12h17M3.5 17h17"/>
+  </symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+    <rect x="9" y="9" width="12" height="12" rx="2.5"/>
+    <path d="M5.5 15H4.5A2.5 2.5 0 0 1 2 12.5v-8A2.5 2.5 0 0 1 4.5 2h8A2.5 2.5 0 0 1 15 4.5v1"/>
+  </symbol>
+  <symbol id="i-palette" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+    <path d="M12 3a9 9 0 1 0 0 18c1.15 0 1.9-.94 1.9-2 0-.5-.18-.94-.48-1.26-.3-.33-.47-.73-.47-1.19 0-1.02.83-1.85 1.85-1.85h2.06A3.14 3.14 0 0 0 20 11.1C19.7 6.5 16.2 3 12 3Z"/>
+    <circle cx="7.4" cy="11.4" r="1.05" fill="currentColor" stroke="none"/>
+    <circle cx="10.4" cy="7.5" r="1.05" fill="currentColor" stroke="none"/>
+    <circle cx="15.4" cy="8.4" r="1.05" fill="currentColor" stroke="none"/>
+  </symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+    <path d="M12 2.6l1.85 5.05L19 9.5l-5.15 1.85L12 16.4l-1.85-5.05L5 9.5l5.15-1.85z"/>
+    <path d="M18.4 16.2l.7 1.9 1.9.7-1.9.7-.7 1.9-.7-1.9-1.9-.7 1.9-.7z"/>
+  </symbol>
+  <symbol id="i-playlist" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+    <path d="M3.5 7h9M3.5 12h9M3.5 17h5.5"/>
+    <path d="M15 8.2v8.4l6-4.2z"/>
+  </symbol>
+  <symbol id="i-code" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+    <path d="m8.4 7.8-4.6 4.2 4.6 4.2M15.6 7.8l4.6 4.2-4.6 4.2M13.6 4.6l-3.2 14.8"/>
+  </symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+    <path d="M12 3.1 19 6v6.1c0 4.2-3 7.3-7 8.8-4-1.5-7-4.6-7-8.8V6z"/>
+    <path d="m8.8 11.9 2.3 2.3 4.2-4.4"/>
+  </symbol>
+  <symbol id="i-plug" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+    <path d="M9 2.8v5M15 2.8v5"/>
+    <path d="M7 7.8h10v3.4a5 5 0 0 1-10 0z"/>
+    <path d="M12 16.2v5"/>
+  </symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+    <rect x="4" y="10" width="16" height="10.5" rx="2.5"/>
+    <path d="M8 10V7.6a4 4 0 0 1 8 0V10"/>
+  </symbol>
+  <symbol id="i-gamepad" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+    <path d="M7.6 8h8.8a4.6 4.6 0 0 1 4.5 3.7l.5 3.2a2.7 2.7 0 0 1-4.6 2.3L15.4 16H8.6l-1.4 1.2a2.7 2.7 0 0 1-4.6-2.3l.5-3.2A4.6 4.6 0 0 1 7.6 8Z"/>
+    <path d="M8 11.2v2.4M6.8 12.4h2.4M15.4 11.9h.01M17.2 13.4h.01"/>
+  </symbol>
+  <symbol id="i-keyboard" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+    <rect x="2.5" y="6" width="19" height="12" rx="2.6"/>
+    <path d="M6.2 10h.01M9.6 10h.01M13 10h.01M16.4 10h.01M6.2 13.8h11.6"/>
+  </symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+    <path d="M3 7.6A2.6 2.6 0 0 1 5.6 5h3l1.8 2h8A2.6 2.6 0 0 1 21 9.6v7.8A2.6 2.6 0 0 1 18.4 20H5.6A2.6 2.6 0 0 1 3 17.4z"/>
+  </symbol>
+  <symbol id="i-cube" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+    <path d="m12 3 8 4.4v9.2L12 21l-8-4.4V7.4z"/>
+    <path d="m4 7.4 8 4.4 8-4.4M12 11.8V21"/>
+  </symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+    <path d="m12 3 9 5-9 5-9-5z"/>
+    <path d="m3 13 9 5 9-5"/>
+  </symbol>
+  <symbol id="i-image" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+    <rect x="3" y="4.5" width="18" height="15" rx="2.6"/>
+    <circle cx="8.4" cy="9.8" r="1.6"/>
+    <path d="m4 17.4 4.6-4.6 4.4 4.4 2.6-2.6 5 5"/>
+  </symbol>
+  <symbol id="i-window" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+    <rect x="3" y="4.6" width="18" height="14.8" rx="2.6"/>
+    <path d="M3 9.2h18"/>
+  </symbol>
+  <symbol id="i-monitor" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+    <rect x="2.5" y="4" width="19" height="13" rx="2"/>
+    <path d="M9 20.5h6M12 17v3.5"/>
+  </symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+    <path d="M13.2 2.4 4.6 13.6H11l-1 8 8.4-11.2H12z"/>
+  </symbol>
+  <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+    <circle cx="12" cy="12" r="9"/>
+    <path d="M12 11v6M12 7.4h.01"/>
+  </symbol>
+  <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+    <path d="M4 5.4A2.4 2.4 0 0 1 6.4 3H20v15.4H6.4A2.4 2.4 0 0 0 4 20.8z"/>
+    <path d="M4 18.4V5.4M8 7.4h8M8 11h6"/>
+  </symbol>
+  <symbol id="i-github" viewBox="0 0 16 16">
+    <path fill="currentColor" stroke="none" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/>
+  </symbol>
+</svg>
+
+<!-- ====================================================================== header -->
+<header class="site-header" id="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="#top" aria-label="Audiosurf Tweaker, back to top">
+      <svg class="brand__mark" viewBox="0 0 28 28" aria-hidden="true" fill="none">
+        <rect x="1.5" y="1.5" width="7" height="7" rx="2" fill="currentColor" opacity=".26"/>
+        <rect x="10.5" y="1.5" width="7" height="7" rx="2" fill="currentColor" opacity=".45"/>
+        <rect x="19.5" y="1.5" width="7" height="7" rx="2" fill="currentColor" opacity=".26"/>
+        <rect x="1.5" y="10.5" width="7" height="7" rx="2" fill="currentColor" opacity=".45"/>
+        <rect x="10.5" y="10.5" width="7" height="7" rx="2" fill="url(#brand-grad)"/>
+        <rect x="19.5" y="10.5" width="7" height="7" rx="2" fill="currentColor" opacity=".45"/>
+        <rect x="1.5" y="19.5" width="7" height="7" rx="2" fill="currentColor" opacity=".26"/>
+        <rect x="10.5" y="19.5" width="7" height="7" rx="2" fill="currentColor" opacity=".45"/>
+        <rect x="19.5" y="19.5" width="7" height="7" rx="2" fill="currentColor" opacity=".26"/>
+        <defs>
+          <linearGradient id="brand-grad" x1="10.5" y1="10.5" x2="17.5" y2="17.5" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#2DD4BF"/>
+            <stop offset="1" stop-color="#22D3EE"/>
+          </linearGradient>
+        </defs>
+      </svg>
+      <span class="brand__name">Audiosurf <em>Tweaker</em></span>
+    </a>
+
+    <nav class="nav" aria-label="Primary">
+      <a class="nav__link" href="#features">Features</a>
+      <a class="nav__link" href="#app">The app</a>
+      <a class="nav__link" href="#overlay">In-game</a>
+      <a class="nav__link" href="#skies">Skies</a>
+      <a class="nav__link" href="#scripting">Scripting</a>
+      <a class="nav__link" href="#faq">FAQ</a>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-btn" href="https://github.com/Audiosurf-Tweaker" aria-label="Audiosurf Tweaker on GitHub" rel="noopener">
+        <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>
+      </a>
+      <a class="btn btn--primary btn--sm" href="https://github.com/Audiosurf-Tweaker/Audiosurf-Tweaker-Nightly/releases/latest" data-download-link rel="noopener">
+        <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
+        Download
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu">
+        <svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-nav" id="mobile-nav" hidden>
+  <a class="mobile-nav__link" href="#features">Features</a>
+  <a class="mobile-nav__link" href="#app">The app</a>
+  <a class="mobile-nav__link" href="#overlay">In-game overlay</a>
+  <a class="mobile-nav__link" href="#skies">Skies</a>
+  <a class="mobile-nav__link" href="#scripting">Scripting</a>
+  <a class="mobile-nav__link" href="#safety">How it works</a>
+  <a class="mobile-nav__link" href="#faq">FAQ</a>
+  <a class="btn btn--primary" href="https://github.com/Audiosurf-Tweaker/Audiosurf-Tweaker-Nightly/releases/latest" data-download-link rel="noopener">
+    <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
+    Download Nightly
+  </a>
+</div>
+
+<main id="main">
+
+  <!-- ==================================================================== hero -->
+  <section class="hero" id="top">
+    <div class="hero__bg" aria-hidden="true">
+      <picture>
+        <source type="image/webp" srcset="assets/img/hero-960.webp 960w, assets/img/hero-1600.webp 1600w, assets/img/hero-2560.webp 2560w" sizes="100vw">
+        <img class="hero__img" src="assets/img/hero-1600.jpg" srcset="assets/img/hero-960.jpg 960w, assets/img/hero-1600.jpg 1600w, assets/img/hero-2560.jpg 2560w" sizes="100vw" alt="" width="2560" height="1440" fetchpriority="high" decoding="async">
+      </picture>
+      <div class="hero__scrim"></div>
+      <div class="hero__glow"></div>
+    </div>
+
+    <div class="container hero__inner">
+      <div class="hero__copy">
+        <p class="eyebrow">For Audiosurf (2008) · Windows 10 &amp; 11</p>
+        <h1 class="hero__title">Audiosurf,<span class="grad-text">tuned to you.</span></h1>
+        <p class="hero__lead">
+          Swap skins without leaving the run. Fly under a sky that listens to the song. Write Lua that
+          runs inside the game. One small app and an in-game plugin — no modded game files, no restarts.
+        </p>
+
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="https://github.com/Audiosurf-Tweaker/Audiosurf-Tweaker-Nightly/releases/latest" data-download-link rel="noopener">
+            <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
+            Download Nightly
+          </a>
+          <a class="btn btn--ghost" href="#features">See what it does</a>
+        </div>
+        <p class="hero__note">
+          <span data-release-name>Nightly 20261121</span> ·
+          <span data-release-size>291 MB</span> ·
+          Windows x64 · one zip
+        </p>
+
+        <ul class="hero__meta">
+          <li><svg class="icon" aria-hidden="true"><use href="#i-monitor"/></svg>Windows 10 / 11</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>No game files patched</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>Nothing uploaded</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>MIT, free</li>
+        </ul>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ============================================================= trust strip -->
+  <div class="trust">
+    <div class="container">
+      <div class="trust__grid">
+        <div class="trust__item">
+          <svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>
+          <div>
+            <strong>Doesn't patch the game</strong>
+            <span>Skins, colors, tweaks and playlists all work on an unmodified copy.</span>
+          </div>
+        </div>
+        <div class="trust__item">
+          <svg class="icon" aria-hidden="true"><use href="#i-plug"/></svg>
+          <div>
+            <strong>Installs, and uninstalls</strong>
+            <span>Switching the plugin off takes its DLL out of the game and leaves your settings in place.</span>
+          </div>
+        </div>
+        <div class="trust__item">
+          <svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>
+          <div>
+            <strong>Nothing is uploaded</strong>
+            <span>Your skins, palettes, playlists and scripts stay on your disk.</span>
+          </div>
+        </div>
+        <div class="trust__item">
+          <svg class="icon" aria-hidden="true"><use href="#i-gamepad"/></svg>
+          <div>
+            <strong>Runs on the 2008 original</strong>
+            <span>Windows 10 or 11, 64-bit. One zip, no installer, nothing else to set up.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================================================================== features -->
+  <section class="section" id="features">
+    <div class="container">
+      <div class="section__head reveal">
+        <p class="eyebrow">Why people keep it installed</p>
+        <h2 class="h2">Four things the game never let you do.</h2>
+        <p class="lead">
+          Audiosurf still plays like nothing else. These are the parts you can now change — without
+          becoming a modder, and without touching a single file the game shipped with.
+        </p>
+      </div>
+
+      <div class="bento">
+        <article class="bento__card bento__card--wide bento__card--accent reveal">
+          <div class="bento__icon"><svg class="icon" aria-hidden="true"><use href="#i-palette"/></svg></div>
+          <h3 class="bento__title">Every ride, a different look.</h3>
+          <p class="bento__text">
+            Texture packs for the whole track, or just the rings, tiles, hits and particles — plus a real
+            color wheel for the five block colors. Both change live. Audiosurf never has to close.
+          </p>
+          <div class="bento__chips">
+            <span class="chip chip--accent">Hot reload</span>
+            <span class="chip">Whole skin or parts</span>
+            <span class="chip">Share as one file</span>
+          </div>
+        </article>
+
+        <article class="bento__card bento__card--narrow reveal" style="--reveal-delay: 60ms">
+          <div class="bento__icon"><svg class="icon" aria-hidden="true"><use href="#i-spark"/></svg></div>
+          <h3 class="bento__title">A sky that answers the music.</h3>
+          <p class="bento__text">
+            Shader skies are computed per pixel: sharp at any resolution, free of that cube-map
+            memory, and able to read what the song is doing.
+          </p>
+          <div class="bento__chips">
+            <span class="chip chip--accent">Music-reactive</span>
+            <span class="chip">Live sliders</span>
+          </div>
+        </article>
+
+        <article class="bento__card bento__card--narrow reveal">
+          <div class="bento__icon"><svg class="icon" aria-hidden="true"><use href="#i-playlist"/></svg></div>
+          <h3 class="bento__title">Playlists that play themselves.</h3>
+          <p class="bento__text">
+            Line your tracks up once. Each song starts in the game on its own, and the next one follows
+            when you finish — or when you leave the results screen.
+          </p>
+          <div class="bento__chips">
+            <span class="chip">Six modes</span>
+            <span class="chip">Per-track character</span>
+          </div>
+        </article>
+
+        <article class="bento__card bento__card--wide reveal" style="--reveal-delay: 60ms">
+          <div class="bento__icon"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg></div>
+          <h3 class="bento__title">The game, scriptable.</h3>
+          <p class="bento__text">
+            Lua runs inside Audiosurf with the ride's live state in hand: score, the track ahead, the
+            blocks you've taken. Draw a HUD, react the instant something happens, or switch part of the
+            game's own behavior off.
+          </p>
+          <div class="bento__chips bento__chips--inline">
+            <span class="chip chip--accent">Set up for AI agents</span>
+            <span class="chip">Plain text files</span>
+          </div>
+          <div class="bento__code" aria-hidden="true">
+            <div><b>local</b> score = tw.float_ch("StatCollector", "Points")</div>
+            <div><b>tw</b>.hud.text(x, y, "Score: " .. score, tw.theme("text_primary"))</div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================ the app -->
+  <section class="section band" id="app">
+    <div class="container">
+      <div class="section__head reveal">
+        <p class="eyebrow">The desktop app</p>
+        <h2 class="h2">A control room for a game that never had one.</h2>
+        <p class="lead">
+          Seven tabs, one window, everything the game keeps behind RGB sliders and folder names.
+          Here are five of them.
+        </p>
+      </div>
+
+      <div class="tabs reveal" data-tabs>
+        <div class="tabs__list" role="tablist" aria-label="Tweaker tabs">
+          <button class="tab" role="tab" id="tab-skin" aria-controls="panel-skin" aria-selected="true" tabindex="0">
+            <svg class="icon" aria-hidden="true"><use href="#i-palette"/></svg>Skin Changer
+          </button>
+          <button class="tab" role="tab" id="tab-colors" aria-controls="panel-colors" aria-selected="false" tabindex="-1">
+            <svg class="icon" aria-hidden="true"><use href="#i-image"/></svg>Colors
+          </button>
+          <button class="tab" role="tab" id="tab-player" aria-controls="panel-player" aria-selected="false" tabindex="-1">
+            <svg class="icon" aria-hidden="true"><use href="#i-playlist"/></svg>Quick Player
+          </button>
+          <button class="tab" role="tab" id="tab-control" aria-controls="panel-control" aria-selected="false" tabindex="-1">
+            <svg class="icon" aria-hidden="true"><use href="#i-window"/></svg>Command &amp; Control
+          </button>
+          <button class="tab" role="tab" id="tab-dev" aria-controls="panel-dev" aria-selected="false" tabindex="-1">
+            <svg class="icon" aria-hidden="true"><use href="#i-code"/></svg>Script Dev
+          </button>
+        </div>
+
+        <div class="tabs__panels">
+          <div class="panel" role="tabpanel" id="panel-skin" aria-labelledby="tab-skin" tabindex="0">
+            <div class="shot">
+              <img src="assets/img/skin-changer-dark.png" width="1200" height="720" loading="lazy" decoding="async"
+                   alt="Skin Changer tab: a list of installed skins on the left, screenshots of the selected skin on the right, and switches for skies, rings, tileset, hits and particles.">
+            </div>
+            <div class="panel__copy">
+              <h3 class="h3">Change the look without quitting.</h3>
+              <ul class="checks">
+                <li><span><strong>All of a skin, or just parts of it.</strong> Skies, rings, tileset, hits and particles each have a switch, so one skin's rings can sit under another skin's sky.</span></li>
+                <li><span><strong>Import what's already there.</strong> Save whatever textures the game is using right now as a new skin.</span></li>
+                <li><span><strong>Share it as one file.</strong> A skin is a single <code>.tasp</code> with the textures, their screenshots and the manifest.</span></li>
+              </ul>
+              <a class="link-arrow" href="https://github.com/Audiosurf-Tweaker/Audiosurf-Tweaker/blob/HEAD/Docs/texturing.md" rel="noopener">
+                How to make texture packs <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="panel" role="tabpanel" id="panel-colors" aria-labelledby="tab-colors" tabindex="0" hidden>
+            <div class="shot">
+              <img src="assets/img/colors-dark.png" width="1200" height="720" loading="lazy" decoding="async"
+                   alt="Colors Configurator tab: a list of saved palettes, the five block colors of the selected palette, and a color wheel with HSV sliders and hex input.">
+            </div>
+            <div class="panel__copy">
+              <h3 class="h3">Color wheels, not RGB sliders.</h3>
+              <ul class="checks">
+                <li><span><strong>Every way of picking a color.</strong> A wheel, HSV/HSL/RGB sliders and hex input for each of the five block colors.</span></li>
+                <li><span><strong>Palettes, saved and applied.</strong> Keep any number, send one to the game with one click, or pull the current colors back out.</span></li>
+                <li><span><strong>Trade them.</strong> Export a palette, import someone else's, and the whole ride takes their look in a second.</span></li>
+              </ul>
+              <a class="link-arrow" href="https://github.com/Audiosurf-Tweaker/Audiosurf-Tweaker#colors-configurator" rel="noopener">
+                More on palettes <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="panel" role="tabpanel" id="panel-player" aria-labelledby="tab-player" tabindex="0" hidden>
+            <div class="shot">
+              <img src="assets/img/quick-player-dark.png" width="1200" height="720" loading="lazy" decoding="async"
+                   alt="Quick Player tab: playlists on the left and the tracks of the selected playlist on the right, with album art, character tags and lengths.">
+            </div>
+            <div class="panel__copy">
+              <h3 class="h3">Press play. Keep playing.</h3>
+              <ul class="checks">
+                <li><span><strong>The game keeps going.</strong> Each track starts on its own; the next one follows when the ride ends.</span></li>
+                <li><span><strong>Per-track character and tags.</strong> Pointman Elite on one song, Mono Pro on the next, with Audiosurf's own title tags. Applied only while that track plays, and your files are never edited.</span></li>
+                <li><span><strong>Your library, read properly.</strong> Album art, length and format come from the files — FLAC and MP3 included.</span></li>
+              </ul>
+              <a class="link-arrow" href="https://github.com/Audiosurf-Tweaker/Audiosurf-Tweaker#quick-player" rel="noopener">
+                More on playlists <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="panel" role="tabpanel" id="panel-control" aria-labelledby="tab-control" tabindex="0" hidden>
+            <div class="shot">
+              <img src="assets/img/command-and-control-dark.png" width="1200" height="720" loading="lazy" decoding="async"
+                   alt="Command and Control tab: switches for hidden game settings such as sidewinder camera, banking camera, invisible road and hidden song title, plus one-click window commands and a log.">
+            </div>
+            <div class="panel__copy">
+              <h3 class="h3">The settings Audiosurf never showed you.</h3>
+              <ul class="checks">
+                <li><span><strong>Hidden switches.</strong> Invisible road, hidden song title, banking and sidewinder cameras — flipped while the game is running.</span></li>
+                <li><span><strong>Freeride, your way.</strong> No blocks, no caterpillars, no auto-advance.</span></li>
+                <li><span><strong>The plumbing, one click away.</strong> Always-on-top, borderless, fullscreen, reload textures and sounds — without a restart.</span></li>
+              </ul>
+              <a class="link-arrow" href="https://github.com/Audiosurf-Tweaker/Audiosurf-Tweaker#command-and-control" rel="noopener">
+                Everything it can flip <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="panel" role="tabpanel" id="panel-dev" aria-labelledby="tab-dev" tabindex="0" hidden>
+            <div class="shot">
+              <img src="assets/img/script-dev-dark.png" width="1200" height="720" loading="lazy" decoding="async"
+                   alt="Script Dev tab: a list of script projects, build and install buttons, rebuild-on-save switches, and a list of editors the project can open in.">
+            </div>
+            <div class="panel__copy">
+              <h3 class="h3">Big scripts, real projects.</h3>
+              <ul class="checks">
+                <li><span><strong>Many files, one script.</strong> A project is a folder of Lua modules, and the Tweaker's own builder packs them into the single file the game runs.</span></li>
+                <li><span><strong>Build, install, reload.</strong> All from the tab — and if the game is open, the script reloads there and then.</span></li>
+                <li><span><strong>An editor that knows the API.</strong> Open the project in VS Code, Cursor, Sublime, Notepad++, Vim or Neovim, with definitions for the Lua language server.</span></li>
+              </ul>
+              <a class="link-arrow" href="https://github.com/Audiosurf-Tweaker/Audiosurf-Tweaker/blob/HEAD/Docs/scripting/authoring.md" rel="noopener">
+                How projects build <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================= overlay -->
+  <section class="section" id="overlay">
+    <div class="container">
+      <div class="overlay-card reveal">
+        <div class="overlay-card__copy">
+          <p class="eyebrow">In the game</p>
+          <h2 class="h2">Press Insert. Everything is there.</h2>
+          <p class="lead">
+            The plugin draws its own menu inside Audiosurf — no alt-tab, no second monitor, no losing
+            the run.
+          </p>
+          <p class="overlay-card__foot">
+            <svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>
+            <span>Skybox and Scripts work with the app closed. The rest show a small <b>Offline</b> pin until the Tweaker connects.</span>
+          </p>
+        </div>
+
+        <!-- A plain list of the overlay's own tabs — not a screenshot. The real
+             menu is drawn by the plugin in game.
+
+             EXTENSION POINT: when a real capture of the overlay exists, replace
+             this <div class="overlay-demo"> with
+             <div class="shot"><img src="assets/img/overlay-dark.png" alt="..."></div>
+             — the two-column grid already gives that half of the card. -->
+        <div class="overlay-demo">
+          <div class="overlay-demo__hint">
+            <span class="overlay-demo__label">Press</span>
+            <span class="keycap" aria-hidden="true">Insert</span>
+            <span class="overlay-demo__label">in game</span>
+          </div>
+          <ul class="overlay-menu">
+            <li class="overlay-menu__row"><span class="overlay-menu__name">Skins</span><span class="overlay-menu__tag">needs app</span></li>
+            <li class="overlay-menu__row is-on"><span class="overlay-menu__name">Tweaks</span><span class="overlay-menu__tag">needs app</span></li>
+            <li class="overlay-menu__row"><span class="overlay-menu__name">Player</span><span class="overlay-menu__tag">needs app</span></li>
+            <li class="overlay-menu__row"><span class="overlay-menu__name">Skybox</span><span class="overlay-menu__tag">solo</span></li>
+            <li class="overlay-menu__row"><span class="overlay-menu__name">Scripts</span><span class="overlay-menu__tag">solo</span></li>
+            <li class="overlay-menu__row"><span class="overlay-menu__name">Settings</span><span class="overlay-menu__tag">solo</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="facts">
+        <div class="fact reveal">
+          <svg class="icon" aria-hidden="true"><use href="#i-keyboard"/></svg>
+          <strong>One switch, two places</strong>
+          <p>Flip something in the overlay and it flips in the app. They stay in sync both ways.</p>
+        </div>
+        <div class="fact reveal" style="--reveal-delay: 60ms">
+          <svg class="icon" aria-hidden="true"><use href="#i-bolt"/></svg>
+          <strong>Tune the sky mid-ride</strong>
+          <p>A sky package brings its own sliders, so the look can be dialed in while the song plays.</p>
+        </div>
+        <div class="fact reveal" style="--reveal-delay: 120ms">
+          <svg class="icon" aria-hidden="true"><use href="#i-window"/></svg>
+          <strong>Never leaves the game</strong>
+          <p>Install a skin, pick a playlist, toggle a script — without minimizing anything.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================================================================== skies -->
+  <section class="section band" id="skies">
+    <div class="container">
+      <div class="section__head section__head--center reveal">
+        <p class="eyebrow">Skybox Replacer</p>
+        <h2 class="h2">The sky is not a texture any more.</h2>
+        <p class="lead">
+          Point the plugin at a sky package and Audiosurf's sky becomes something computed. Sharp at any
+          resolution, moving, and wired into the music.
+        </p>
+      </div>
+
+      <figure class="sky-art reveal">
+        <img src="assets/img/sky-aurora.jpg" width="1600" height="1000" loading="lazy" decoding="async"
+             alt="Illustration of a sky made of aurora-like curtains of teal and cyan light over a dark horizon.">
+        <div class="sky-art__top">
+          <span class="glass-chip">Per-pixel</span>
+          <span class="glass-chip">Hot reload</span>
+          <span class="glass-chip">Your own sliders</span>
+        </div>
+        <figcaption class="sky-art__foot">
+          <p class="sky-art__caption">
+            <b>Illustration.</b> In game, a sky can be a painted cube map, a computed shader, or a
+            package of both with clouds placed by Lua.
+          </p>
+        </figcaption>
+      </figure>
+
+      <div class="kinds">
+        <article class="kind reveal">
+          <div class="kind__head">
+            <svg class="icon" aria-hidden="true"><use href="#i-image"/></svg>
+            <h3>A picture</h3>
+          </div>
+          <p>A cube map, a panorama, or six square images. No package needed at all — the fastest way to a completely different game.</p>
+          <p class="kind__meta"><span>cost<b>memory</b></span><span>making it<b>an image</b></span></p>
+        </article>
+        <article class="kind reveal" style="--reveal-delay: 60ms">
+          <div class="kind__head">
+            <svg class="icon" aria-hidden="true"><use href="#i-cube"/></svg>
+            <h3>A shader</h3>
+          </div>
+          <p>An HLSL program that computes the sky for every pixel. It can move, it stays sharp at any resolution, and it can react to the song.</p>
+          <p class="kind__meta"><span>cost<b>GPU time</b></span><span>making it<b>HLSL</b></span></p>
+        </article>
+        <article class="kind reveal" style="--reveal-delay: 120ms">
+          <div class="kind__head">
+            <svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg>
+            <h3>A package</h3>
+          </div>
+          <p>Layered shaders, textures, sprite clouds placed by Lua, its own lights, and the sliders it offers in the overlay. Reloads as soon as you save.</p>
+          <p class="kind__meta"><span>cost<b>GPU time</b></span><span>making it<b>HLSL + Lua</b></span></p>
+        </article>
+      </div>
+
+      <div class="note reveal" style="margin-top: var(--gap)">
+        <p class="note__label">
+          <svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>
+          Downloading is a click. Making one is a project.
+        </p>
+        <p>
+          <strong>Making a sky yourself means programming</strong> — HLSL for the shader, Lua where the
+          clouds go — or handing the whole job to an AI coding agent once the kit for skies lands.
+          Downloading one somebody else made stays the one-click path.
+        </p>
+      </div>
+
+      <div class="sky-foot reveal">
+        <span>Ship it as a <code>.sky</code> folder, or as one zip.</span>
+        <a class="link-arrow" href="https://github.com/Audiosurf-Tweaker/Audiosurf-Tweaker/blob/HEAD/Docs/skyboxes.md" rel="noopener">
+          Sky manual <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+        </a>
+        <a class="link-arrow" href="https://github.com/Audiosurf-Tweaker/Canvas" rel="noopener">
+          Canvas, the sky that ships with it <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- =============================================================== scripting -->
+  <section class="section" id="scripting">
+    <div class="container">
+      <div class="script-grid">
+        <div class="reveal">
+          <div class="code">
+            <div class="code__bar">
+              <span class="code__title">
+                <svg class="icon" aria-hidden="true"><use href="#i-code"/></svg>
+                hud_score.lua
+              </span>
+              <button class="copy-btn" type="button" data-copy="#script-sample">
+                <svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>
+                <span>Copy</span>
+              </button>
+            </div>
+<pre><code id="script-sample"><span class="tok-c">-- @name        My First Script</span>
+<span class="tok-c">-- @description Shows the current score in the corner</span>
+
+<span class="tok-k">local</span> points = <span class="tok-f">tw.float_ch</span>(<span class="tok-s">"StatCollector"</span>, <span class="tok-s">"Points"</span>)
+
+<span class="tok-f">tw.on_frame</span>(<span class="tok-k">function</span>()
+    <span class="tok-k">local</span> score = points:<span class="tok-f">get</span>()
+    <span class="tok-k">if</span> score == <span class="tok-k">nil</span> <span class="tok-k">then return</span> <span class="tok-k">end</span>  <span class="tok-c">-- not in a run yet</span>
+
+    <span class="tok-k">local</span> x, y = <span class="tok-f">tw.hud.safe</span>()
+    <span class="tok-f">tw.hud.text</span>(x + <span class="tok-n">20</span>, y + <span class="tok-n">20</span>,
+        <span class="tok-f">string.format</span>(<span class="tok-s">"Score: %.0f"</span>, score),
+        <span class="tok-f">tw.theme</span>(<span class="tok-s">"text_primary"</span>))
+<span class="tok-k">end</span>)</code></pre>
+          </div>
+          <p class="code-note">
+            Drop it in <code>engine\TweakerStuff\Scripts\</code>, start a run, and the number is on
+            screen. No rebuild — and the Tweaker doesn't have to be running.
+          </p>
+        </div>
+
+        <div class="reveal" style="--reveal-delay: 80ms">
+          <p class="eyebrow">Lua inside the game</p>
+          <h2 class="h2">Ride data, live, in your own HUD.</h2>
+          <p class="lead">
+            Scripts run inside Audiosurf and see the ride as it happens. They are plain text files:
+            drop one in a folder and it runs.
+          </p>
+          <ul class="script-list">
+            <li>
+              <svg class="icon" aria-hidden="true"><use href="#i-gamepad"/></svg>
+              <div>
+                <strong>Reads the live state</strong>
+                <p>Score, the track ahead, the blocks you've collected — read from the game, frame by frame, while you ride.</p>
+              </div>
+            </li>
+            <li>
+              <svg class="icon" aria-hidden="true"><use href="#i-palette"/></svg>
+              <div>
+                <strong>Draws over it, or replaces it</strong>
+                <p>Text, shapes, measurement and the overlay's own colors, laid out against the game's HUD — or instead of it: the bundled PuzzlePRO HUD turns the game's HUD off and draws its own.</p>
+              </div>
+            </li>
+            <li>
+              <svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>
+              <div>
+                <strong>Kept on a short leash</strong>
+                <p>Scripts wait for the game to load. One that keeps failing, or slows the game down, is paused on its own — the others keep running.</p>
+              </div>
+            </li>
+            <li>
+              <svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>
+              <div>
+                <strong>Errors point at your file</strong>
+                <p>A runtime error names the line in your script; build errors name the module.</p>
+              </div>
+            </li>
+          </ul>
+          <div class="agent-callout">
+            <svg class="icon" aria-hidden="true"><use href="#i-spark"/></svg>
+            <div>
+              <strong>Not writing it yourself? Set it up for an AI agent.</strong>
+              <p>
+                Script Dev can prepare a project for Claude Code, Codex or Cursor: the scripting API,
+                how the game is built inside, and skills for the tools, the files it may touch and how
+                to check a change in game. You bring the idea and a subscription or API key.
+              </p>
+              <a class="link-arrow" href="https://github.com/Audiosurf-Tweaker/Audiosurf-Tweaker/blob/HEAD/Docs/scripting/tweaker.md#ai-coding-agents" rel="noopener">
+                AI coding agents <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="script-actions">
+            <a class="link-arrow" href="https://github.com/Audiosurf-Tweaker/Audiosurf-Tweaker/blob/HEAD/Docs/scripting.md" rel="noopener">
+              Scripting manual <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+            </a>
+            <a class="link-arrow" href="https://github.com/Audiosurf-Tweaker/Audiosurf-Tweaker/blob/HEAD/Docs/scripting/api-reference.md" rel="noopener">
+              API reference <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="script-shot reveal">
+        <div class="shot">
+          <img src="assets/img/scripts-dark.png" width="1200" height="720" loading="lazy" decoding="async"
+               alt="Scripts tab: installed scripts with their version, author and description, each with a switch, and a note that three of three are enabled live from the game.">
+        </div>
+        <p class="caption">The Scripts tab — what's installed, what each one is doing right now, and a switch for each.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================ gallery
+       EXTENSION POINT — community showcase.
+
+       Nothing renders from this block yet, on purpose: there are no community
+       screenshots to show. When there are three to six, uncomment the section.
+       Images go in assets/img/gallery/ at 16:9 (1600x900 is plenty), and each
+       <figure> is self-contained — swap the src, the alt text and the caption.
+       The .gallery styles already exist in site.css.
+  ===================================================================== -->
+  <!--
+  <section class="section" id="gallery">
+    <div class="container">
+      <div class="section__head section__head--center reveal">
+        <p class="eyebrow">From the community</p>
+        <h2 class="h2">Made with it.</h2>
+        <p class="lead">Skins, skies and HUDs other people built — and the files to try them.</p>
+      </div>
+      <div class="gallery">
+        <figure class="reveal">
+          <img src="assets/img/gallery/example-1.png" width="1600" height="900" loading="lazy" alt="">
+          <figcaption><strong>A skin</strong> by someone · one line about it</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+  -->
+
+  <!-- ================================================================== safety -->
+  <section class="section band" id="safety">
+    <div class="container">
+      <div class="section__head reveal">
+        <p class="eyebrow">How it works</p>
+        <h2 class="h2">Nothing patched. Nothing sent anywhere.</h2>
+        <p class="lead">
+          Installing a mod usually means trusting a patched .exe and hoping. This is deliberately not
+          that.
+        </p>
+      </div>
+
+      <div class="safety-grid">
+        <article class="safety-card reveal">
+          <p class="safety-card__num">01</p>
+          <h3>It uses the debug protocol the game already has</h3>
+          <p>
+            Audiosurf accepts commands from another program and reports back what it's doing. The
+            Tweaker talks to it that way. No patching, no memory writes — which is why it all works on
+            an unmodified copy.
+          </p>
+        </article>
+        <article class="safety-card reveal" style="--reveal-delay: 60ms">
+          <p class="safety-card__num">02</p>
+          <h3>The plugin loads like the game's own code</h3>
+          <p>
+            At startup, Audiosurf loads every DLL in <code>engine\channels</code>. Installing puts the
+            plugin there, so the game picks it up itself. Switching it off takes the DLL back out.
+          </p>
+        </article>
+        <article class="safety-card reveal" style="--reveal-delay: 120ms">
+          <p class="safety-card__num">03</p>
+          <h3>Your data stays on your disk</h3>
+          <p>
+            Skins, palettes, playlists, scripts and settings never leave the machine. Leaderboards get
+            the score the game itself reports — not anything a script draws on top.
+          </p>
+        </article>
+      </div>
+
+      <div class="safety-foot">
+        <div class="note reveal">
+          <p class="note__label">
+            <svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>
+            Read this before you trust a script
+          </p>
+          <p>
+            What ships with the Tweaker is tools and cosmetics. What you or anyone else writes on top
+            of it is your own responsibility: there is no sandbox against a malicious script, so running
+            someone else's is trusting them, the same as running any other program they sent you.
+            <a href="https://github.com/Audiosurf-Tweaker/Audiosurf-Tweaker/blob/HEAD/Docs/scripting/limits.md" rel="noopener">Limits, safety and performance</a>
+            says it without varnish.
+          </p>
+        </div>
+
+        <figure class="reveal" style="--reveal-delay: 60ms">
+          <div class="shot">
+            <img src="assets/img/settings-dark.png" width="1200" height="720" loading="lazy" decoding="async"
+                 alt="Settings tab: the In-game plugin section with a switch to install the plugin into Audiosurf and a switch to connect the overlay to the Tweaker.">
+          </div>
+          <figcaption class="caption">Settings → In-game plugin: one switch installs it, one removes it.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================ download -->
+  <section class="download" id="download">
+    <div class="container">
+      <div class="download__card reveal">
+        <div>
+          <p class="download__eyebrow">
+            <span class="pulse" aria-hidden="true"></span>
+            Nightly builds, straight from main
+          </p>
+          <h2 class="download__title">Your next ride is already built.</h2>
+          <p class="download__lead">
+            The nightly is the newest working build. Download it, unzip it anywhere, run
+            <code style="font-family:var(--font-mono);font-size:.9em">TweakerUI.exe</code>. Audiosurf is
+            found on its own.
+          </p>
+          <div class="download__actions">
+            <a class="btn btn--primary btn--lg" href="https://github.com/Audiosurf-Tweaker/Audiosurf-Tweaker-Nightly/releases/latest" data-download-link rel="noopener">
+              <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
+              Download Nightly
+            </a>
+            <span class="download__alt">
+              Looking for an older build?
+              <a href="https://github.com/Audiosurf-Tweaker/Audiosurf-Tweaker-Nightly/releases" rel="noopener">All nightly builds</a>
+            </span>
+          </div>
+          <p class="download__meta">
+            <b data-release-name>Nightly 20261121</b> · <span data-release-size>291 MB</span> ·
+            Windows x64 · <span data-release-date>21 November 2026</span>
+          </p>
+        </div>
+
+        <div class="steps">
+          <p class="steps__title">Three steps, no installer</p>
+          <ol class="steps__list">
+            <li class="step">
+              <span class="step__num" aria-hidden="true">1</span>
+              <p><strong>Download the zip</strong>Everything comes in one file: the app, the plugin and the bundled skins.</p>
+            </li>
+            <li class="step">
+              <span class="step__num" aria-hidden="true">2</span>
+              <p><strong>Unzip it anywhere</strong>Keep the folder together — the app uses the helpers and skins beside it.</p>
+            </li>
+            <li class="step">
+              <span class="step__num" aria-hidden="true">3</span>
+              <p><strong>Run TweakerUI.exe</strong>Optional: Settings → In-game plugin, then press <kbd>Insert</kbd> in the game.</p>
+            </li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="req">
+        <div class="req__item">
+          <svg class="icon" aria-hidden="true"><use href="#i-monitor"/></svg>
+          <div><strong>Windows 10 or 11</strong><span>64-bit</span></div>
+        </div>
+        <div class="req__item">
+          <svg class="icon" aria-hidden="true"><use href="#i-gamepad"/></svg>
+          <div><strong>Audiosurf on Steam</strong><span>the 2008 original</span></div>
+        </div>
+        <div class="req__item">
+          <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
+          <div><strong>~300 MB</strong><span>one zip, nothing else</span></div>
+        </div>
+        <div class="req__item">
+          <svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>
+          <div><strong>No installer</strong><span>unzip and run</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== faq -->
+  <section class="section" id="faq">
+    <div class="container">
+      <div class="section__head reveal">
+        <p class="eyebrow">Questions</p>
+        <h2 class="h2">The ones people actually ask.</h2>
+      </div>
+
+      <div class="faq-layout">
+        <div class="faq reveal">
+        <details class="faq__item">
+          <summary>Is this a cheat? Will it affect my leaderboard scores?<span class="faq__icon" aria-hidden="true"></span></summary>
+          <div class="faq__body">
+            <p>
+              Everything the Tweaker comes with is tools and cosmetics: skins, colors, playlists, an
+              overlay. It doesn't patch Audiosurf or touch its memory, and the plugin draws on top of
+              the game without changing how it plays.
+            </p>
+            <p>
+              What you write yourself is your own business and your own responsibility. And the score
+              that reaches a leaderboard is the one the game itself reports.
+            </p>
+          </div>
+        </details>
+
+        <details class="faq__item">
+          <summary>Do I need to mod my game, or back anything up?<span class="faq__icon" aria-hidden="true"></span></summary>
+          <div class="faq__body">
+            <p>
+              No. Skins, colors, tweaks and playlists all work on an untouched copy — the Tweaker talks to
+              a running game rather than changing it. The plugin is the only thing that goes inside the
+              game folder, and <strong>Settings → In-game plugin</strong> takes it out again.
+            </p>
+          </div>
+        </details>
+
+        <details class="faq__item">
+          <summary>Do I have to know how to code?<span class="faq__icon" aria-hidden="true"></span></summary>
+          <div class="faq__body">
+            <p>
+              Not to use it. Skins, colors, playlists, tweaks and picking a sky are all mouse work.
+              Writing your own script or your own sky is where code comes in — Lua for a script, HLSL
+              for a sky's shader, and a little Lua again for the clouds in a package.
+            </p>
+            <p>
+              If you would rather not, <strong>Script Dev → Set up for AI agents</strong> prepares a
+              project for Claude Code, Codex or Cursor, so the agent starts from the API and the game's
+              rules instead of guessing. You bring the idea and a subscription or an API key. A kit for
+              sky packages is in development.
+            </p>
+          </div>
+        </details>
+
+        <details class="faq__item">
+          <summary>Why is there only a nightly build?<span class="faq__icon" aria-hidden="true"></span></summary>
+          <div class="faq__body">
+            <p>
+              Because the tool is still early. There is no QA team — everything is built and checked by
+              one author, as time allows — so builds go out as nightlies rather than as a stable
+              release. When it settles down enough to promise something, there will be a stable track.
+              Until then, take the nightly, and keep an older zip around in case a new one misbehaves.
+            </p>
+          </div>
+        </details>
+
+        <details class="faq__item">
+          <summary>Will it slow the game down?<span class="faq__icon" aria-hidden="true"></span></summary>
+          <div class="faq__body">
+            <p>
+              The overlay only draws while it is open, and every script shows its cost in the Scripts tab.
+              A script that keeps failing or keeps costing too much is paused on its own, and the others
+              keep running.
+            </p>
+          </div>
+        </details>
+
+        <details class="faq__item">
+          <summary>The game won't start with the plugin installed. What now?<span class="faq__icon" aria-hidden="true"></span></summary>
+          <div class="faq__body">
+            <p>
+              Open <strong>Settings → In-game plugin</strong> in the Tweaker and switch
+              <strong>Install the plugin into Audiosurf</strong> off. That takes the plugin's DLL out of
+              the game; your skins, scripts, skies and their settings stay where they are in the game
+              folder. Start the game again — if it runs, the plugin was the cause.
+            </p>
+            <p>
+              <code>Logs\TweakerPlugin.log</code> records what happened even when the game closes before
+              its window appears. Attach it to an
+              <a href="https://github.com/Audiosurf-Tweaker/Audiosurf-Tweaker/issues" rel="noopener">issue</a>
+              and it usually names the culprit.
+            </p>
+          </div>
+        </details>
+
+        <details class="faq__item">
+          <summary>Can I make my own skins, skies and scripts?<span class="faq__icon" aria-hidden="true"></span></summary>
+          <div class="faq__body">
+            <p>
+              Yes, and that is half the point. There are manuals for
+              <a href="https://github.com/Audiosurf-Tweaker/Audiosurf-Tweaker/blob/HEAD/Docs/texturing.md" rel="noopener">texture packs</a>,
+              <a href="https://github.com/Audiosurf-Tweaker/Audiosurf-Tweaker/blob/HEAD/Docs/skyboxes.md" rel="noopener">sky packages</a> and
+              <a href="https://github.com/Audiosurf-Tweaker/Audiosurf-Tweaker/blob/HEAD/Docs/scripting.md" rel="noopener">Lua scripting</a>,
+              plus the developers' notes on how the game works inside. The tools the shipped content was
+              made with ship too.
+            </p>
+          </div>
+        </details>
+        </div>
+
+        <aside class="faq-aside reveal" style="--reveal-delay: 90ms">
+          <p class="faq-aside__label">Still stuck?</p>
+          <h3 class="faq-aside__title">The log usually says what happened.</h3>
+          <p class="faq-aside__text">
+            Attach <code>Logs\TweakerPlugin.log</code> and the step you were on. It keeps recording
+            even when the game closes before its window appears.
+          </p>
+          <div class="faq-aside__links">
+            <a class="link-arrow" href="https://github.com/Audiosurf-Tweaker/Audiosurf-Tweaker/issues" rel="noopener">
+              Open an issue <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+            </a>
+            <a class="link-arrow" href="https://github.com/Audiosurf-Tweaker/Audiosurf-Tweaker#troubleshooting" rel="noopener">
+              Troubleshooting <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+            </a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ==================================================================== footer -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a class="brand" href="#top" aria-label="Audiosurf Tweaker, back to top">
+          <svg class="brand__mark" viewBox="0 0 28 28" aria-hidden="true" fill="none">
+            <rect x="1.5" y="1.5" width="7" height="7" rx="2" fill="currentColor" opacity=".26"/>
+            <rect x="10.5" y="1.5" width="7" height="7" rx="2" fill="currentColor" opacity=".45"/>
+            <rect x="19.5" y="1.5" width="7" height="7" rx="2" fill="currentColor" opacity=".26"/>
+            <rect x="1.5" y="10.5" width="7" height="7" rx="2" fill="currentColor" opacity=".45"/>
+            <rect x="10.5" y="10.5" width="7" height="7" rx="2" fill="url(#brand-grad-footer)"/>
+            <rect x="19.5" y="10.5" width="7" height="7" rx="2" fill="currentColor" opacity=".45"/>
+            <rect x="1.5" y="19.5" width="7" height="7" rx="2" fill="currentColor" opacity=".26"/>
+            <rect x="10.5" y="19.5" width="7" height="7" rx="2" fill="currentColor" opacity=".45"/>
+            <rect x="19.5" y="19.5" width="7" height="7" rx="2" fill="currentColor" opacity=".26"/>
+            <defs>
+              <linearGradient id="brand-grad-footer" x1="10.5" y1="10.5" x2="17.5" y2="17.5" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#2DD4BF"/>
+                <stop offset="1" stop-color="#22D3EE"/>
+              </linearGradient>
+            </defs>
+          </svg>
+          <span class="brand__name">Audiosurf <em>Tweaker</em></span>
+        </a>
+        <p class="footer__tagline">
+          A fan-made tweaker and in-game plugin for Audiosurf. Free, open source, and built to leave your
+          game alone.
+        </p>
+        <div class="footer__social">
+          <a class="icon-btn" href="https://github.com/Audiosurf-Tweaker" rel="noopener" aria-label="Audiosurf Tweaker on GitHub">
+            <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>
+          </a>
+          <a class="icon-btn" href="https://github.com/Audiosurf-Tweaker/Audiosurf-Tweaker-Nightly/releases/latest" rel="noopener" aria-label="Download the latest nightly">
+            <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <nav aria-label="Product">
+        <h3 class="footer__title">Product</h3>
+        <div class="footer__links">
+          <a class="footer__link" href="#features">Features</a>
+          <a class="footer__link" href="#overlay">In-game overlay</a>
+          <a class="footer__link" href="#skies">Skybox Replacer</a>
+          <a class="footer__link" href="#scripting">Lua scripting</a>
+          <a class="footer__link" href="#download">Download</a>
+        </div>
+      </nav>
+
+      <nav aria-label="Documentation">
+        <h3 class="footer__title">Read</h3>
+        <div class="footer__links">
+          <a class="footer__link" href="https://github.com/Audiosurf-Tweaker/Audiosurf-Tweaker/blob/HEAD/Docs/scripting.md" rel="noopener">Scripting manual <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+          <a class="footer__link" href="https://github.com/Audiosurf-Tweaker/Audiosurf-Tweaker/blob/HEAD/Docs/skyboxes.md" rel="noopener">Sky manual <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+          <a class="footer__link" href="https://github.com/Audiosurf-Tweaker/Audiosurf-Tweaker/blob/HEAD/Docs/texturing.md" rel="noopener">Texture packs <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+          <a class="footer__link" href="https://github.com/Audiosurf-Tweaker/Audiosurf-Tweaker/blob/HEAD/Docs/internals.md" rel="noopener">How Audiosurf works inside <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+        </div>
+      </nav>
+
+      <nav aria-label="Project">
+        <h3 class="footer__title">Project</h3>
+        <div class="footer__links">
+          <a class="footer__link" href="https://github.com/Audiosurf-Tweaker/Audiosurf-Tweaker" rel="noopener">Source on GitHub <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+          <a class="footer__link" href="https://github.com/Audiosurf-Tweaker/Audiosurf-Tweaker-Nightly/releases" rel="noopener">All nightly builds <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+          <a class="footer__link" href="https://github.com/Audiosurf-Tweaker/Audiosurf-Tweaker/issues" rel="noopener">Issues <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+          <a class="footer__link" href="https://github.com/Audiosurf-Tweaker/Audiosurf-Tweaker/blob/HEAD/LICENSE" rel="noopener">MIT license <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+        </div>
+      </nav>
+    </div>
+
+    <div class="footer__bottom">
+      <p>
+        Audiosurf is made by Dylan Fitterer. Audiosurf Tweaker is a fan project and is not affiliated with
+        him or with Valve. Screenshots are the project's own: the gameplay shot from the game itself, the
+        app shots from its test stand.
+      </p>
+      <p>© <span id="year">2026</span> Audiosurf Tweaker · MIT</p>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>

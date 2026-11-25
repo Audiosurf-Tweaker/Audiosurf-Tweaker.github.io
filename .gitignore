@@ -1,0 +1,7 @@
+# local render output from tools/shoot.mjs
+.preview/
+# python bytecode from tools/make_assets.py
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

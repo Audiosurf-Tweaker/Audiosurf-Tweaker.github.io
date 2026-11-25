@@ -1,0 +1,120 @@
+/* ============================================================================
+   Audiosurf Tweaker — design tokens
+   ----------------------------------------------------------------------------
+   The palette is not invented. It is the dark theme of the Tweaker itself,
+   lifted from the application's own resource dictionaries:
+
+     TweakerUI/Themes/NeutralColors.axaml  ->  surfaces, borders, text tiers
+     TweakerUI/Themes/AccentColors.axaml   ->  accent, accent tiers, CTA gradient
+
+   Keeping the site on the app's palette means a screenshot dropped anywhere on
+   the page sits on the same grays it was rendered against. The names below keep
+   the app's role names, so a future change in the app can be traced back here.
+
+   Light theme is intentionally not implemented: the in-game overlay is dark-only
+   and the app's own dark palette is the one the project is identified with.
+   The site is built around a single `[data-theme]`-free root; adding a light
+   set later means overriding the custom properties in one block at the bottom.
+   ============================================================================ */
+
+:root {
+  /* --- surfaces (NeutralColors, Dark) ------------------------------------ */
+  --bg: #17181b;            /* SurfaceMuted     — page */
+  --bg-deep: #101114;       /* between SurfaceMuted and black — bands, footer */
+  --surface: #1e2024;       /* SurfaceSoft      — raised band, inputs */
+  --surface-2: #24262b;     /* Surface          — cards */
+  --surface-3: #2a2d32;     /* SurfaceHover     — hovered rows, chips */
+  --surface-4: #33363c;     /* SurfaceElevated  — active tab, tooltip */
+  --surface-inset: #1a1c20; /* SurfaceInput     — code blocks */
+
+  /* --- borders (NeutralColors, Dark) ------------------------------------- */
+  --border: #34373d;        /* Border */
+  --border-strong: #4a4e56; /* BorderStrong */
+  --border-soft: rgba(232, 233, 236, 0.07);
+  --border-hair: rgba(232, 233, 236, 0.045);
+
+  /* --- text (NeutralColors, Dark) ---------------------------------------- */
+  --text: #e8e9ec;          /* TextPrimary */
+  --text-2: #c4c6cb;        /* TextSecondary */
+  --muted: #9297a1;         /* TextMuted */
+  --faint: #6c7078;         /* TextFaint */
+  --on-accent: #f2fdfb;     /* TextOnAccent */
+
+  /* --- accent (AccentColors, Dark) --------------------------------------- */
+  --accent: #2dd4bf;        /* AccentPrimary   */
+  --accent-2: #22d3ee;      /* AccentSecondary */
+  --accent-text: #5eead4;   /* AccentText      */
+  --accent-border: rgba(45, 212, 191, 0.25);
+  --accent-soft: rgba(45, 212, 191, 0.15);
+  --accent-hover: rgba(45, 212, 191, 0.2);
+  --accent-ghost: rgba(45, 212, 191, 0.06);
+
+  /* The app's CTA gradient is #0891B2 -> #0D9488. On the web the label on top
+     of it is real body-size text, so the pair is stepped down one notch to keep
+     near-white at AA (~5.2:1) instead of ~3.6:1. Same hue family, same idea. */
+  --grad-cta: linear-gradient(100deg, #0e7490 0%, #0f766e 55%, #0d6f68 100%);
+  --grad-cta-hover: linear-gradient(100deg, #1389a8 0%, #129084 55%, #0f7d75 100%);
+  --grad-accent: linear-gradient(100deg, var(--accent) 0%, var(--accent-2) 100%);
+  --grad-accent-soft: linear-gradient(
+    135deg,
+    rgba(45, 212, 191, 0.16) 0%,
+    rgba(34, 211, 238, 0.1) 50%,
+    rgba(139, 92, 246, 0.08) 100%
+  );
+
+  /* --- typography -------------------------------------------------------- */
+  --font-display: "Space Grotesk", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", "Cascadia Code", "Consolas", "Menlo", monospace;
+
+  --fs-h1: clamp(2.75rem, 1.35rem + 5.4vw, 5.25rem);
+  --fs-h2: clamp(2rem, 1.3rem + 2.7vw, 3.25rem);
+  --fs-h3: clamp(1.3rem, 1.1rem + 0.75vw, 1.6875rem);
+  --fs-lead: clamp(1.0625rem, 0.98rem + 0.42vw, 1.3125rem);
+  --fs-body: 1rem;
+  --fs-sm: 0.9375rem;
+  --fs-xs: 0.8125rem;
+  --fs-eyebrow: 0.75rem;
+
+  --lh-tight: 1.04;
+  --lh-head: 1.12;
+  --lh-body: 1.65;
+
+  --tracking-tight: -0.03em;
+  --tracking-eyebrow: 0.14em;
+
+  /* --- space & shape ----------------------------------------------------- */
+  --maxw: 1200px;
+  --maxw-narrow: 760px;
+  --gutter: clamp(20px, 4vw, 40px);
+  --section-y: clamp(76px, 10vw, 136px);
+  --gap: clamp(16px, 2.2vw, 28px);
+
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 18px;
+  --r-xl: 26px;
+  --r-pill: 999px;
+
+  /* --- depth ------------------------------------------------------------- */
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 18px 40px -22px rgba(0, 0, 0, 0.85);
+  --shadow-lg: 0 48px 90px -40px rgba(0, 0, 0, 0.9);
+  --shadow-shot:
+    0 1px 0 rgba(255, 255, 255, 0.06) inset,
+    0 40px 80px -36px rgba(0, 0, 0, 0.95),
+    0 0 0 1px rgba(232, 233, 236, 0.06);
+  --glow-accent: 0 0 70px -10px rgba(45, 212, 191, 0.4);
+  --glow-cta: 0 18px 44px -18px rgba(13, 148, 136, 0.65);
+
+  /* --- motion ------------------------------------------------------------ */
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 140ms;
+  --dur: 240ms;
+  --dur-slow: 620ms;
+
+  --header-h: 68px;
+
+  color-scheme: dark;
+}

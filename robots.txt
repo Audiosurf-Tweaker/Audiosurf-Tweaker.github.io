@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://audiosurf-tweaker.github.io/sitemap.xml
