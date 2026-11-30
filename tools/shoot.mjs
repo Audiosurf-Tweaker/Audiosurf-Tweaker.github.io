@@ -359,6 +359,8 @@ async function main() {
     console.log('components');
     await elementShot('e-skies-note.png', '#skies .note');
     await elementShot('e-skies-kinds.png', '#skies .kinds');
+    await elementShot('e-sky-shots.png', '#skies .sky-shots');
+    await elementShot('e-sky-caption.png', '#skies .caption');
     await elementShot('e-agent-callout.png', '.agent-callout');
     await elementShot('e-bento-script.png', '#features .bento__card:nth-child(4)');
     // The accordion closes the previous answer, so each capture follows its own click.
@@ -377,6 +379,7 @@ async function main() {
     await section('m-03-app.png', '#app');
     await section('m-04-overlay.png', '#overlay');
     await section('m-05-download.png', '#download');
+    await section('m-06-skies.png', '#skies', 20);
     await elementShot('m-e-agent.png', '.agent-callout');
     await elementShot('m-e-skies-note.png', '#skies .note');
     await scrollTo(null);

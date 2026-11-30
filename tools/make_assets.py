@@ -1,20 +1,21 @@
-"""Generate the landing page's raster assets from the source screenshot.
+"""Generate the landing page's raster assets from the source screenshots.
 
 Run from the repo root:  python tools/make_assets.py
 
 Inputs
-  main page screenshots/DiscoBall.jpg   the one gameplay screenshot (2560x1440)
+  main page screenshots/DiscoBall.jpg        the hero gameplay shot (2560x1440)
+  main page screenshots/skybox-city.jpg      an in-game shader sky (2560x1440)
+  main page screenshots/skybox-aurora.jpg    a second shader sky (2560x1440)
 
 Outputs (assets/img/)
   hero-2560.jpg / hero-1600.jpg / hero-960.jpg   srcset ladder for the hero
   og.jpg                                        1200x630 social preview card
-  sky-aurora.jpg                                 decorative "shader sky" artwork
+  skybox-city.jpg / skybox-aurora.jpg            in-game captures, top half only
   cta-glow.jpg                                   decorative glow for the closing CTA
 """
 
 from __future__ import annotations
 
-import math
 import pathlib
 
 import numpy as np
@@ -27,7 +28,6 @@ OUT = ROOT / "assets" / "img"
 TEAL = (45, 212, 191)
 CYAN = (34, 211, 238)
 VIOLET = (139, 92, 246)
-MAGENTA = (236, 72, 153)
 DEEP = (16, 17, 20)
 
 
@@ -155,98 +155,33 @@ def make_og() -> None:
     print("og ->", (OUT / "og.jpg").stat().st_size // 1024, "KB")
 
 
-def smooth_noise_1d(n: int, scale: int, seed: int) -> np.ndarray:
-    """Value noise in [0,1] along x, smooth enough to read as a curtain edge."""
-    rng = np.random.default_rng(seed)
-    control = rng.random(max(n // scale, 2) + 2)
-    x = np.linspace(0, len(control) - 2, n)
-    i = np.floor(x).astype(int)
-    f = x - i
-    f = f * f * (3 - 2 * f)
-    return control[i] * (1 - f) + control[i + 1] * f
+# In-game captures of shader skies, and the crop taken from each. The crop keeps
+# the top half of the frame: the sky, and the top of the track. What it drops is
+# the modded HUD along the bottom (song card, multiplier, skill rating) and, on
+# the sides, the overlay pins.
+SKY_SHOTS = [
+    ("skybox-city", "skybox-city.jpg", (620, 0, 1900, 720)),
+    ("skybox-aurora", "skybox-aurora.jpg", (330, 0, 1610, 720)),
+]
 
 
-def make_sky() -> None:
-    """A 21:9 aurora plate: dark zenith, curtains of light, dark ground.
-
-    Art-directed rather than simulated - this is the section's artwork, standing
-    in for the sky screenshots the project does not have yet. Sized to the frame
-    it is shown in (21:9), so nothing gets cropped away by object-fit.
-    """
-    w, h = 1680, 720
-
-    # --- vertical base: near-black zenith, a teal-ish horizon glow, dark ground
-    t = np.linspace(0, 1, h, dtype=np.float32)[:, None]
-    zenith = np.array([4, 6, 9], dtype=np.float32) / 255
-    horizon = np.array([10, 26, 26], dtype=np.float32) / 255
-    ground = np.array([3, 5, 7], dtype=np.float32) / 255
-    glow = np.exp(-((t - 0.58) / 0.24) ** 2)
-    base = zenith + (horizon - zenith) * glow[..., None]
-    base = base + (ground - base) * np.clip((t - 0.66) / 0.34, 0, 1)[..., None]
-    base = np.repeat(base, w, axis=1).astype(np.float32)
-
-    yy, xx = np.mgrid[0:h, 0:w]
-    ty = yy / h
-
-    # --- curtains: wide gaussian bands waved along x, plus a few filaments
-    #     (colour, baseline y, amplitude, thickness px, intensity, noise scale, seed)
-    curtains = [
-        ((45, 212, 191), 0.44, 0.11, 86, 0.80, 200, 1),
-        ((34, 211, 238), 0.53, 0.08, 48, 0.70, 130, 2),
-        ((94, 234, 212), 0.34, 0.13, 26, 0.50, 95, 3),
-        ((139, 92, 246), 0.62, 0.06, 78, 0.34, 240, 4),
-        ((236, 72, 153), 0.71, 0.04, 44, 0.24, 150, 5),
-    ]
-    for color, base_y, amp, thick, power, scale, seed in curtains:
-        wave = (smooth_noise_1d(w, scale, seed) - 0.5) * 2.0
-        wave += 0.40 * np.sin(np.linspace(0, math.tau * 1.6, w) + seed)
-        centre = (base_y + wave * amp) * h
-        d = (yy - centre[None, :]) / thick
-        band = np.exp(-(d**2))
-        falloff = np.clip((0.76 - ty) / 0.50, 0, 1) ** 1.15
-        band *= falloff
-        col = np.array(color, dtype=np.float32) / 255
-        base += band[..., None] * col[None, None, :] * power
-
-    # thin, brighter filaments: this is what makes it read as a shader rather
-    # than a blurred gradient
-    for seed, base_y, amp, thick, power in [
-        (11, 0.47, 0.09, 7, 0.34),
-        (12, 0.39, 0.12, 5, 0.26),
-        (13, 0.58, 0.05, 4, 0.18),
-    ]:
-        wave = (smooth_noise_1d(w, 140, seed) - 0.5) * 2.0
-        wave += 0.5 * np.sin(np.linspace(0, math.tau * 2.3, w) + seed)
-        centre = (base_y + wave * amp) * h
-        line = np.exp(-(((yy - centre[None, :]) / thick) ** 2))
-        line *= np.clip((0.74 - ty) / 0.5, 0, 1)
-        base += line[..., None] * np.array([0.55, 1.0, 0.95], dtype=np.float32)[None, None, :] * power
-
-    # --- bloom, then hard vignette so the rounded card melts into the page
-    base += radial((w, h), (0.46, 0.50), 0.34 * w, TEAL, 0.12)
-    vx, vy = (xx / w - 0.5) * 1.1, (ty - 0.5) * 1.25
-    vig = np.clip(1.0 - np.sqrt(vx**2 + vy**2) * 1.15, 0.0, 1.0) ** 1.6
-    base *= vig[..., None]
-
-    # --- stars in the upper third
-    rng = np.random.default_rng(21)
-    stars = np.zeros((h, w), dtype=np.float32)
-    for _ in range(420):
-        sx, sy = int(rng.integers(0, w)), int(rng.integers(0, int(h * 0.66)))
-        a = float(rng.uniform(0.12, 0.7)) * max(0.0, 1.0 - sy / (h * 0.66))
-        stars[sy, sx] += a
-    stars = np.array(
-        Image.fromarray((np.clip(stars, 0, 1) * 255).astype(np.uint8))
-        .filter(ImageFilter.GaussianBlur(0.5))
-        .resize((w, h)),
-        dtype=np.float32,
-    )[:, :, None] / 255.0
-    base += stars * np.array([0.7, 1.0, 0.98], dtype=np.float32)[None, None, :]
-
-    base += grain((w, h), 0.02, seed=3)
-    img = to_image(base)
-    img.save(OUT / "sky-aurora.jpg", quality=90, optimize=True, progressive=True)
-    print("sky ->", (OUT / "sky-aurora.jpg").stat().st_size // 1024, "KB")
+def make_sky_shots() -> None:
+    for name, source, box in SKY_SHOTS:
+        img = Image.open(ROOT / "main page screenshots" / source).convert("RGB")
+        img = img.crop(box)
+        if img.size != (1280, 720):
+            raise SystemExit(f"{source}: crop is {img.size}, expected 1280x720")
+        img.save(OUT / f"{name}.jpg", quality=86, optimize=True, progressive=True)
+        img.save(OUT / f"{name}.webp", quality=84, method=6)
+        print(
+            "sky",
+            name,
+            "->",
+            (OUT / f"{name}.jpg").stat().st_size // 1024,
+            "KB jpg /",
+            (OUT / f"{name}.webp").stat().st_size // 1024,
+            "KB webp",
+        )
 
 
 def make_cta_glow() -> None:
@@ -267,5 +202,5 @@ if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
     make_hero()
     make_og()
-    make_sky()
+    make_sky_shots()
     make_cta_glow()

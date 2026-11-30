@@ -580,28 +580,37 @@
     <div class="container">
       <div class="section__head section__head--center reveal">
         <p class="eyebrow">Skybox Replacer</p>
-        <h2 class="h2">The sky is not a texture any more.</h2>
+        <h2 class="h2">A skybox, not a picture stretched over a sphere.</h2>
         <p class="lead">
-          Point the plugin at a sky package and Audiosurf's sky becomes something computed. Sharp at any
-          resolution, moving, and wired into the music.
+          Audiosurf has no skybox: it paints the sky on a sphere, and the stock texture swap stretches
+          any image over that ball, whatever its size or shape. Skybox Replacer draws a real box
+          instead — panoramas and cube maps land undistorted, and a shader layer can move, glow and
+          follow the music.
         </p>
+        <ul class="sky-badges">
+          <li class="chip chip--accent">Per-pixel</li>
+          <li class="chip">Hot reload</li>
+          <li class="chip">Your own sliders</li>
+        </ul>
       </div>
 
-      <figure class="sky-art reveal">
-        <img src="assets/img/sky-aurora.jpg" width="1600" height="1000" loading="lazy" decoding="async"
-             alt="Illustration of a sky made of aurora-like curtains of teal and cyan light over a dark horizon.">
-        <div class="sky-art__top">
-          <span class="glass-chip">Per-pixel</span>
-          <span class="glass-chip">Hot reload</span>
-          <span class="glass-chip">Your own sliders</span>
-        </div>
-        <figcaption class="sky-art__foot">
-          <p class="sky-art__caption">
-            <b>Illustration.</b> In game, a sky can be a painted cube map, a computed shader, or a
-            package of both with clouds placed by Lua.
-          </p>
-        </figcaption>
-      </figure>
+      <div class="sky-shots reveal">
+        <figure class="sky-shot">
+          <picture>
+            <source type="image/webp" srcset="assets/img/skybox-city.webp">
+            <img src="assets/img/skybox-city.jpg" width="1280" height="720" loading="lazy" decoding="async"
+                 alt="Audiosurf in game under a shader sky: a night city of gold and purple blocks, with rings drifting above the track.">
+          </picture>
+        </figure>
+        <figure class="sky-shot">
+          <picture>
+            <source type="image/webp" srcset="assets/img/skybox-aurora.webp">
+            <img src="assets/img/skybox-aurora.jpg" width="1280" height="720" loading="lazy" decoding="async"
+                 alt="Audiosurf in game under a shader sky: green aurora curtains, a large glowing ring and pale discs above a dark track.">
+          </picture>
+        </figure>
+      </div>
+      <p class="caption reveal">Both shots are shader packages, captured in game. Every pixel above the track is computed by the sky's own HLSL.</p>
 
       <div class="kinds">
         <article class="kind reveal">
@@ -609,7 +618,7 @@
             <svg class="icon" aria-hidden="true"><use href="#i-image"/></svg>
             <h3>A picture</h3>
           </div>
-          <p>A cube map, a panorama, or six square images. No package needed at all — the fastest way to a completely different game.</p>
+          <p>A cube map, a panorama, or six square images. No package needed — and it lands on the box undistorted instead of being stretched over a sphere.</p>
           <p class="kind__meta"><span>cost<b>memory</b></span><span>making it<b>an image</b></span></p>
         </article>
         <article class="kind reveal" style="--reveal-delay: 60ms">

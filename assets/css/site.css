@@ -1270,77 +1270,46 @@ html.is-menu-open body {
 
 /* -------------------------------------------------------------------- sky */
 
-.sky-art {
+.sky-badges {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 24px;
+}
+
+/* Two in-game captures side by side. Each is cropped to the top half of the
+   frame, so what shows is the sky and the top of the track - not the modded HUD
+   along the bottom. */
+.sky-shots {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gap);
+}
+
+.sky-shot {
   position: relative;
-  border-radius: var(--r-xl);
   overflow: hidden;
+  border-radius: var(--r-lg);
   border: 1px solid var(--border-soft);
-  box-shadow: var(--shadow-lg);
-  aspect-ratio: 21 / 9;
   background: var(--bg-deep);
+  box-shadow: var(--shadow-shot);
 }
 
-.sky-art img {
+.sky-shot img {
+  display: block;
   width: 100%;
-  height: 100%;
+  aspect-ratio: 16 / 9;
   object-fit: cover;
-  transform: scale(1.01);
 }
 
-.sky-art::after {
+.sky-shot::after {
   content: "";
   position: absolute;
   inset: 0;
-  background:
-    linear-gradient(180deg, rgba(16, 17, 20, 0.55) 0%, transparent 30%, transparent 55%, rgba(16, 17, 20, 0.86) 100%);
+  border-radius: inherit;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
   pointer-events: none;
-}
-
-.sky-art__top,
-.sky-art__foot {
-  position: absolute;
-  z-index: 1;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.sky-art__top {
-  top: clamp(16px, 2.4vw, 28px);
-  left: clamp(16px, 2.4vw, 28px);
-}
-
-.sky-art__foot {
-  left: clamp(16px, 2.4vw, 28px);
-  right: clamp(16px, 2.4vw, 28px);
-  bottom: clamp(16px, 2.4vw, 28px);
-  align-items: flex-end;
-  justify-content: space-between;
-}
-
-.glass-chip {
-  padding: 7px 13px;
-  border-radius: var(--r-pill);
-  border: 1px solid rgba(232, 233, 236, 0.14);
-  background: rgba(16, 17, 20, 0.5);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  font-size: 0.75rem;
-  font-weight: 500;
-  color: var(--text-2);
-}
-
-.sky-art__caption {
-  max-width: 34ch;
-  font-size: var(--fs-sm);
-  line-height: 1.55;
-  color: var(--text-2);
-  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.8);
-}
-
-.sky-art__caption b {
-  color: var(--text);
-  font-weight: 600;
 }
 
 .kinds {
@@ -2467,14 +2436,8 @@ details[open] .faq__icon {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .sky-art {
-    aspect-ratio: 16 / 10;
-  }
-
-  .sky-art__foot {
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: flex-end;
+  .sky-shots {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 

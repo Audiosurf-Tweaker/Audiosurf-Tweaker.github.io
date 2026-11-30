@@ -44,7 +44,7 @@ assets/
   img/                     hero ladder (jpg + webp), UI screenshots, generated art
   fonts/                   Inter and Space Grotesk, woff2, self-hosted
 tools/
-  make_assets.py           regenerates the hero ladder, OG card, sky art, CTA glow
+  make_assets.py           regenerates the hero ladder, OG card, sky crops, CTA glow
   shoot.mjs                renders the page to .preview/ over the DevTools protocol
   audit.py                 checks local links, anchors, assets and alt text
   probe-metadata.py        calls TweakerNative's reader on synthetic audio, for diagnosis
@@ -118,8 +118,8 @@ page itself and repeated here:
 
 - **Skies are downloadable in a click; authoring one is not.** The page says it in one line: making a
   sky means programming (HLSL for the shader, Lua for cloud placement) or handing the job to an AI
-  coding agent. There is no sky-maker UI, and the three "kinds" cards carry a `making it` line so the
-  effort is visible before the reader gets excited.
+  coding agent. The Skyboxes tab scaffolds the project, but the shader inside is still the work; the
+  three "kinds" cards carry a `making it` line so the effort shows before the reader gets excited.
 - **The AI agent kit needs an agent** — a Claude Code, Codex or Cursor subscription or API key. A kit
   for sky packages is described as *in development*, never as shipped.
 - **There is no stable release.** The main repository publishes none; the Nightly repository is the
@@ -145,9 +145,9 @@ Planned, not built — each is marked in the source where it belongs.
 2. **A real overlay screenshot** — the "Press Insert" card renders the overlay's tabs as
    a plain list rather than faking a capture. Swap `.overlay-demo` for a `.shot` with a
    real image; the grid gives it half the card already.
-3. **A real sky screenshot** — `assets/img/sky-aurora.jpg` is generated art, captioned as
-   an illustration. When a sky can be photographed in game, replace it at 1680×720 and
-   drop the "Illustration" caveat.
+3. **More skies** — `assets/img/skybox-{city,aurora}.*` are two real captures. A third
+   would be one more `<figure class="sky-shot">` in the same grid; keep the crop at the
+   top half of the frame, where the modded HUD does not reach.
 4. **Light theme** — override the custom properties in a `:root[data-theme="light"]`
    block and add a toggle in the header. The palette to use is the `Light` dictionary in
    `NeutralColors.axaml` / `AccentColors.axaml`.
@@ -163,8 +163,9 @@ python tools/make_assets.py
 ```
 
 Reads `main page screenshots/DiscoBall.jpg` and writes the hero ladder
-(`hero-{960,1600,2560}.{jpg,webp}`), `og.jpg`, `sky-aurora.jpg` and `cta-glow.jpg` into
-`assets/img/`. Needs Pillow and NumPy.
+(which are in `main page screenshots/` alongside it), crops
+`skybox-{city,aurora}.{jpg,webp}` from the two sky captures at 1280×720, and writes `og.jpg` and
+`cta-glow.jpg` into `assets/img/`. Needs Pillow and NumPy.
 
 ## Refreshing the UI screenshots
 
@@ -219,7 +220,8 @@ it lives somewhere unusual.
 Audiosurf is made by Dylan Fitterer. Audiosurf Tweaker is a fan project and is not
 affiliated with him or with Valve.
 
-- Gameplay screenshot: the project's own `DiscoBall.jpg`.
+- Gameplay screenshots: the project's own captures — `DiscoBall.jpg` for the hero, and the two
+  sky shots cropped to the top half of the frame so the modded HUD stays out of the picture.
 - UI screenshots: `Docs/readme/` in the main repository, rendered by the project's
   `UiStand` test stand.
 - Generated art, OG card and CTA glow: `tools/make_assets.py`.

@@ -1,0 +1,10 @@
+# The site is authored and served as-is; keep line endings stable so edits made
+# by tools (the Python asset script, for one) do not rewrite whole files.
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.woff2 binary
+*.zip binary
