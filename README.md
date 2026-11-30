@@ -46,6 +46,8 @@ assets/
 tools/
   make_assets.py           regenerates the hero ladder, OG card, sky art, CTA glow
   shoot.mjs                renders the page to .preview/ over the DevTools protocol
+  audit.py                 checks local links, anchors, assets and alt text
+  probe-metadata.py        calls TweakerNative's reader on synthetic audio, for diagnosis
 main page screenshots/     the source gameplay screenshot (not referenced by the page)
 url.txt                    the organization URL, kept for reference
 ```
@@ -121,8 +123,9 @@ page itself and repeated here:
 - **The AI agent kit needs an agent** — a Claude Code, Codex or Cursor subscription or API key. A kit
   for sky packages is described as *in development*, never as shipped.
 - **There is no stable release.** The main repository publishes none; the Nightly repository is the
-  only download. The page links to it and the FAQ explains why, instead of offering a "stable" option
-  that does not exist.
+  only download. The page links to it and the FAQ explains why, instead of offering a "stable"
+  download that does not exist. The app's own Nightly/Stable switch is mentioned — as a switch that
+  currently finds nothing on the stable side, not as a download option here.
 - **The Tweaker's own output is tools and cosmetics.** What someone writes themselves is their own
   responsibility: there is no sandbox against a malicious script, and the page says that rather than
   claiming scripts can rewrite the game's logic.
@@ -162,6 +165,41 @@ python tools/make_assets.py
 Reads `main page screenshots/DiscoBall.jpg` and writes the hero ladder
 (`hero-{960,1600,2560}.{jpg,webp}`), `og.jpg`, `sky-aurora.jpg` and `cta-glow.jpg` into
 `assets/img/`. Needs Pillow and NumPy.
+
+## Refreshing the UI screenshots
+
+The seven app screenshots in `assets/img/` come from the project's own UiStand, not from manual
+cropping. Refresh them when the app's interface changes:
+
+```bash
+# 1. the sources, with submodules (they are recursive; the demo project is nested twice)
+git clone --recurse-submodules https://github.com/Audiosurf-Tweaker/Audiosurf-Tweaker.git _src/tweaker
+
+# 2. the app, then the stand
+dotnet build TweakerUI/TweakerUI.csproj -c Debug -p:Platform=x64
+dotnet build Tools/UiStand/UiStand.csproj -c Debug -p:Platform=x64
+
+# 3. run it, then copy the dark theme files
+UiStand.exe readme <out-dir>          # from Tools/UiStand/bin/x64/Debug/net10.0-windows10.0.19041.0
+cp <out-dir>/{skin-changer,colors,quick-player,command-and-control,script-dev,scripts,settings}-dark.png assets/img/
+```
+
+The stand needs `Skins\` next to `UiStand.exe` (from `BundledSkins` or any install), plus
+`PluginPayload\` and `DevTools\` in `TweakerUI\bin\...` — a release zip has both, which is the
+quickest way past a native build that will not configure without the DirectX/Quest3D SDKs.
+
+Two things in `Tools/UiStand/ReadmeShots.cs` needed fixing for the 2026-11-30 refresh; both are
+harness bugs, not app bugs, and worth sending upstream:
+
+- `readme` copied only `DevTools\Binaries`, so Script Dev reported a missing AgentKit and printed a
+  local path into the picture. Copying all of `DevTools` fixed it.
+- The demo MP3s were one frame with a Xing header, which TagLib 2.3 refuses (`Unknown format`, no
+  duration). Writing the whole CBR stream at 320 kbps fixed it — 128 kbps frames of the same shape
+  are still rejected, which is why the stand writes 320.
+
+`tools/probe-metadata.py` is what pinned the second one down: it builds the same synthetic files and
+calls `TweakerNative.dll`'s `read_metadata` directly, so a format failure can be attributed without a
+screenshot in the loop.
 
 ## Checking the layout
 

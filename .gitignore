@@ -5,3 +5,6 @@ __pycache__/
 *.pyc
 .DS_Store
 Thumbs.db
+
+# local clone of the Tweaker sources, for fact-checking and screenshots
+_src/

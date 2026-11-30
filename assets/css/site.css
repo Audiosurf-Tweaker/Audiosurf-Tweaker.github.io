@@ -1876,6 +1876,34 @@ html.is-menu-open body {
   color: var(--text-2);
 }
 
+/* The self-update line: a feature, but it belongs next to the download button
+   because that is where "will I have to do this again?" is asked. */
+.download__update {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  max-width: 46ch;
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(232, 233, 236, 0.12);
+  font-size: var(--fs-xs);
+  line-height: 1.6;
+  color: rgba(196, 198, 203, 0.82);
+}
+
+.download__update .icon {
+  flex: none;
+  width: 15px;
+  height: 15px;
+  margin-top: 2px;
+  color: var(--accent);
+}
+
+.download__update b {
+  font-weight: 600;
+  color: var(--text-2);
+}
+
 .download__alt {
   font-size: var(--fs-xs);
   color: rgba(196, 198, 203, 0.72);
