@@ -8,3 +8,7 @@ Thumbs.db
 
 # local clone of the Tweaker sources, for fact-checking and screenshots
 _src/
+
+# folders to cloning a repositories of Tweaker to extract data which is posted on the website
+content-source/
+content-source/*

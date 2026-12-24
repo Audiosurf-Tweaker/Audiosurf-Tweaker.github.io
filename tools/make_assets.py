@@ -6,11 +6,17 @@ Inputs
   main page screenshots/DiscoBall.jpg        the hero gameplay shot (2560x1440)
   main page screenshots/skybox-city.jpg      an in-game shader sky (2560x1440)
   main page screenshots/skybox-aurora.jpg    a second shader sky (2560x1440)
+  main page screenshots/d3d-hero.png         Direct3D gameplay capture (2560x1440)
+  main page screenshots/profiler-dark.png     the in-game profiler panel (1312x837)
+  main page screenshots/d3d-approval.png     the Scripts tab capture (1398x692)
 
 Outputs (assets/img/)
   hero-2560.jpg / hero-1600.jpg / hero-960.jpg   srcset ladder for the hero
   og.jpg                                        1200x630 social preview card
   skybox-city.jpg / skybox-aurora.jpg            in-game captures, top half only
+  d3d-chams-2432.* / d3d-chams-1200.*           16:9 Direct3D gameplay capture
+  profiler-dark.png                              in-game Lua + Direct3D profiler
+  d3d-approval.png                               Scripts tab, cropped to the badge rows
   cta-glow.jpg                                   decorative glow for the closing CTA
 """
 
@@ -24,6 +30,15 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = ROOT / "main page screenshots" / "DiscoBall.jpg"
 OUT = ROOT / "assets" / "img"
+D3D_SRC = ROOT / "main page screenshots"
+
+# The raw Direct3D capture carries the tweaker's FPS watermark in the top strip.
+# A 16:9 crop below it keeps the effect and the HUD's lower rows, and drops the
+# number we do not want to turn into a performance claim.
+D3D_HERO_CROP = (64, 72, 2496, 1440)  # 2432x1368
+# The supplied Scripts-tab capture also shows a runtime warning below the badge
+# rows. The crop stops above it; the full capture stays in main page screenshots/.
+D3D_APPROVAL_CROP = (0, 0, 1398, 398)
 
 TEAL = (45, 212, 191)
 CYAN = (34, 211, 238)
@@ -184,6 +199,42 @@ def make_sky_shots() -> None:
         )
 
 
+def make_d3d_shots() -> None:
+    hero = Image.open(D3D_SRC / "d3d-hero.png").convert("RGB").crop(D3D_HERO_CROP)
+    if hero.size != (2432, 1368):
+        raise SystemExit(f"d3d-hero: crop is {hero.size}, expected 2432x1368")
+    for width in (2432, 1200):
+        img = hero if width == 2432 else fit_width(hero, width)
+        img.save(OUT / f"d3d-chams-{width}.jpg", quality=84, optimize=True, progressive=True)
+        img.save(OUT / f"d3d-chams-{width}.webp", quality=82, method=6)
+        print(
+            "d3d hero",
+            width,
+            "->",
+            (OUT / f"d3d-chams-{width}.jpg").stat().st_size // 1024,
+            "KB jpg /",
+            (OUT / f"d3d-chams-{width}.webp").stat().st_size // 1024,
+            "KB webp",
+        )
+
+    profiler = Image.open(D3D_SRC / "profiler-dark.png").convert("RGB")
+    if profiler.size != (1312, 837):
+        raise SystemExit(f"profiler-dark: size is {profiler.size}, expected 1312x837")
+    profiler.save(OUT / "profiler-dark.png", optimize=True)
+
+    approval = Image.open(D3D_SRC / "d3d-approval.png").convert("RGB").crop(D3D_APPROVAL_CROP)
+    if approval.size != (1398, 398):
+        raise SystemExit(f"d3d-approval: crop is {approval.size}, expected 1398x398")
+    approval.save(OUT / "d3d-approval.png", optimize=True)
+    print(
+        "d3d UI ->",
+        (OUT / "profiler-dark.png").stat().st_size // 1024,
+        "KB profiler /",
+        (OUT / "d3d-approval.png").stat().st_size // 1024,
+        "KB approval",
+    )
+
+
 def make_cta_glow() -> None:
     """Wide, very soft teal bloom for the closing call to action."""
     w, h = 1600, 800
@@ -203,4 +254,5 @@ if __name__ == "__main__":
     make_hero()
     make_og()
     make_sky_shots()
+    make_d3d_shots()
     make_cta_glow()

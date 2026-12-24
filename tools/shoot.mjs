@@ -341,9 +341,10 @@ async function main() {
       ['d-04-overlay.png', '#overlay'],
       ['d-05-skies.png', '#skies'],
       ['d-06-scripting.png', '#scripting'],
-      ['d-07-safety.png', '#safety'],
-      ['d-08-download.png', '#download'],
-      ['d-09-faq.png', '#faq'],
+      ['d-07-direct3d.png', '#direct3d'],
+      ['d-08-safety.png', '#safety'],
+      ['d-09-download.png', '#download'],
+      ['d-10-faq.png', '#faq'],
     ]) {
       await section(file, selector);
     }
@@ -363,8 +364,15 @@ async function main() {
     await elementShot('e-sky-caption.png', '#skies .caption');
     await elementShot('e-agent-callout.png', '.agent-callout');
     await elementShot('e-bento-script.png', '#features .bento__card:nth-child(4)');
+    await elementShot('e-d3d-kinds.png', '#direct3d .kinds');
+    await elementShot('e-d3d-hero-shot.png', '#direct3d .d3d-hero-shot');
+    await elementShot('e-d3d-grid.png', '#direct3d .d3d-grid');
+    await elementShot('e-d3d-callout.png', '#direct3d .d3d-callout');
+    await elementShot('e-d3d-profiler-shot.png', '#direct3d .d3d-profiler-shot');
+    await elementShot('e-d3d-note.png', '#direct3d .d3d-note');
+    await elementShot('e-d3d-approval-shot.png', '#direct3d .d3d-approval-shot');
     // The accordion closes the previous answer, so each capture follows its own click.
-    for (const index of [1, 3, 4, 6]) {
+    for (const index of [1, 3, 5, 7]) {
       await click(`.faq__item:nth-child(${index}) summary`);
       await elementShot(`e-faq-${index}.png`, `.faq__item:nth-child(${index})`);
     }
@@ -380,6 +388,9 @@ async function main() {
     await section('m-04-overlay.png', '#overlay');
     await section('m-05-download.png', '#download');
     await section('m-06-skies.png', '#skies', 20);
+    await elementShot('m-e-direct3d.png', '#direct3d');
+    await elementShot('m-e-d3d-hero-shot.png', '#direct3d .d3d-hero-shot');
+    await elementShot('m-e-d3d-grid.png', '#direct3d .d3d-grid');
     await elementShot('m-e-agent.png', '.agent-callout');
     await elementShot('m-e-skies-note.png', '#skies .note');
     await scrollTo(null);

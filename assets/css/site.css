@@ -871,6 +871,14 @@ html.is-menu-open body {
   color: var(--accent-text);
 }
 
+/* A left-aligned chip row under a section's lead. */
+.feature-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 24px;
+}
+
 .bento__code {
   margin-top: auto;
   padding-top: 22px;
@@ -1612,6 +1620,53 @@ html.is-menu-open body {
 .agent-callout .link-arrow {
   margin-top: 12px;
   font-size: var(--fs-xs);
+}
+
+/* The Direct3D section reuses the scripting grid, list and callout. */
+.d3d-grid {
+  margin-top: clamp(36px, 5vw, 56px);
+}
+
+.d3d-copy .h3 {
+  margin-bottom: 22px;
+}
+
+.d3d-callout {
+  margin-top: clamp(36px, 5vw, 56px);
+}
+
+.d3d-note {
+  margin-top: clamp(36px, 5vw, 56px);
+}
+
+.d3d-hero-shot {
+  margin-top: clamp(36px, 5vw, 56px);
+}
+
+.d3d-screen {
+  margin-top: 26px;
+}
+
+.d3d-hero-shot .shot,
+.d3d-screen .shot {
+  border-radius: var(--r-lg);
+}
+
+.d3d-hero-shot .caption,
+.d3d-screen .caption {
+  max-width: 76ch;
+  margin-inline: auto;
+}
+
+.script-list code,
+.kind code,
+.note code {
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: rgba(232, 233, 236, 0.06);
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  color: var(--text-2);
 }
 
 .script-shot {
@@ -2366,7 +2421,9 @@ details[open] .faq__icon {
   }
 }
 
-@media (max-width: 900px) {
+/* Seven nav links stop fitting before the rest of the tablet layout kicks in,
+   so the header collapses to its menu button at 1040px rather than 900px. */
+@media (max-width: 1040px) {
   .nav {
     display: none;
   }
@@ -2382,7 +2439,9 @@ details[open] .faq__icon {
   .header-actions .btn {
     display: none;
   }
+}
 
+@media (max-width: 900px) {
   /* The tab strip legitimately overflows on a phone; fade its right edge so it
      reads as scrollable instead of clipped. */
   .tabs__list {

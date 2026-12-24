@@ -49,6 +49,7 @@ tools/
   audit.py                 checks local links, anchors, assets and alt text
   probe-metadata.py        calls TweakerNative's reader on synthetic audio, for diagnosis
 main page screenshots/     the source gameplay screenshot (not referenced by the page)
+content-source/            git-ignored clone of the upstream main, the source for content passes
 url.txt                    the organization URL, kept for reference
 ```
 
@@ -111,6 +112,59 @@ Two deliberate departures, both commented where they live:
   `quick-player-dark.png`, `command-and-control-dark.png`, `script-dev-dark.png`,
   `scripts-dark.png`, `settings-dark.png`) and the page picks them up unchanged.
 
+### The Direct3D content pass (December 2026)
+
+The nightly of 24 December 2026 (`nightly-20261224-11`, Lua API 11) is the build this pass
+was written against. Since the previous content pass (30 November), the upstream docs at
+`main` (`5cbc275`) gained the full Direct3D 9 scripting arc and its profiler:
+
+- **`Docs/scripting/direct3d.md`** — the full guide: object and frame callbacks, scoped
+  state, HLSL compilation and shader pairs, captured meshes, depth-aware postprocessing,
+  silhouettes, render targets, offscreen passes and working Lua examples.
+- **API 11 in `Docs/scripting/api-reference.md`** — `copy_mesh`, `bake_mesh`,
+  `prepare_captured_batch`, `prepare_instances`, the draw calls that use them, and the
+  limits that go with them.
+- **`Docs/scripting/limits.md`** — the in-game Lua and Direct3D profiler
+  (`Scripts → Profiler`): 15 seconds of completed frames, the slowest frame, per-callback
+  timing, the `D3D details` table, and the note that GPU execution time is separate.
+- **`Docs/scripting/authoring.md`** — the `direct3d` capability and its minimum API
+  version; the reference adds the approval rule: a Direct3D script starts disabled, its
+  approval is tied to the installed file's SHA-256, and disabling or changing the file
+  clears it.
+
+The page now carries that as a dedicated `#direct3d` section — three cards, the guide's
+copyable first draw example (a pink viewport bar), an API 11 capability list, the profiler
+callout, the approval note, and three real captures (a wide in-game shot and two UI
+screenshots, see below). The copy changes touch the hero, the scriptable bento card, the
+FAQ (leaderboards, coding, performance), the safety note and the metadata. The static
+download fallbacks are set to `Nightly 20261224`, `292 MB`, `24 December 2026`; the live
+GitHub lookup still replaces them at load.
+
+Sources are in the git-ignored `content-source/tweaker/` (local clone of
+`Audiosurf-Tweaker/Audiosurf-Tweaker@main`). Refresh it, then re-read the files above
+before writing claims about a newer build.
+
+`tools/shoot.mjs` includes `#direct3d` in the desktop run and captures its cards, hero
+shot, code grid, profiler callout and both UI shots as element shots.
+
+### Direct3D screenshots
+
+The three supplied captures sit in `main page screenshots/` exactly as they arrived, and
+`tools/make_assets.py` derives the web assets in `assets/img/` from them:
+
+- `d3d-hero.png` (2560×1440) → `d3d-chams-{2432,1200}.{jpg,webp}`. Cropped to
+  `(64, 72, 2496, 1440)` — 2432×1368, 16:9 — which drops the app's FPS watermark and the
+  top HUD strip. It shows the `Chams` script's instanced, translucent player echoes.
+- `profiler-dark.png` (1312×837) → `profiler-dark.png` (lossless, resaved). The overlay's
+  **Scripts → Profiler** view with `Chams` selected and its D3D details table open.
+- `d3d-approval.png` (1398×692) → `d3d-approval.png`, cropped to `(0, 0, 1398, 398)` to
+  stop above the runtime warning line. The visible badge is `Dangerous Script`, the
+  Scripts-tab marker for a script that requests Direct3D. The approval dialog itself is
+  not pictured — only the badge and state rows are.
+
+The optional before/after traffic-material shot (`d3d-material.png`) was not supplied and
+is not on the page.
+
 ## What the page deliberately does not claim
 
 Marketing copy drifts from the product faster than docs do, so the honest limits are stated in the
@@ -128,9 +182,19 @@ page itself and repeated here:
   currently finds nothing on the stable side, not as a download option here.
 - **The Tweaker's own output is tools and cosmetics.** What someone writes themselves is their own
   responsibility: there is no sandbox against a malicious script, and the page says that rather than
-  claiming scripts can rewrite the game's logic.
+  claiming scripts can rewrite the game's logic. The Direct3D page describes rendering — materials,
+  geometry, render targets — and says that enabling such a script needs approval tied to the file's
+  SHA-256. Approval is an acknowledgement, not an audit: the page does not call approved scripts safe.
 - **No performance numbers.** The hero shot carries no FPS badge; the number baked into the
-  screenshot's own watermark was the only "evidence", which is not evidence.
+  screenshot's own watermark was the only "evidence", which is not evidence. The Direct3D gameplay
+  capture is cropped below the app's FPS watermark for the same reason, and the profiler screenshot
+  is one recorded sample, not a benchmark. The profiler copy quotes what it records (up to 15
+  seconds, per-callback CPU time, the slowest frame) and says plainly that GPU execution time is a
+  separate measurement; it promises no speed-up and no FPS.
+- **Not every game mesh is capturable.** Capture is documented for main traffic (`#4339 / #4368`)
+  and compatible main-player geometry; object postprocessing also reaches the road, lane and
+  shoulder lines and puzzle tiles. The page says "supported source draw" where that matters and does
+  not imply any arbitrary mesh can be copied or replaced.
 
 If you add a feature block, check it against `Docs/` in the main repository before writing a verb
 that promises work the user cannot do.
@@ -164,8 +228,10 @@ python tools/make_assets.py
 
 Reads `main page screenshots/DiscoBall.jpg` and writes the hero ladder
 (which are in `main page screenshots/` alongside it), crops
-`skybox-{city,aurora}.{jpg,webp}` from the two sky captures at 1280×720, and writes `og.jpg` and
-`cta-glow.jpg` into `assets/img/`. Needs Pillow and NumPy.
+`skybox-{city,aurora}.{jpg,webp}` from the two sky captures at 1280×720, cuts the 16:9
+`d3d-chams-*.{jpg,webp}` ladder from `d3d-hero.png` and the badge-row
+`d3d-approval.png`, copies the profiler screenshot, and writes `og.jpg` and `cta-glow.jpg`.
+Needs Pillow and NumPy.
 
 ## Refreshing the UI screenshots
 
@@ -220,9 +286,11 @@ it lives somewhere unusual.
 Audiosurf is made by Dylan Fitterer. Audiosurf Tweaker is a fan project and is not
 affiliated with him or with Valve.
 
-- Gameplay screenshots: the project's own captures — `DiscoBall.jpg` for the hero, and the two
-  sky shots cropped to the top half of the frame so the modded HUD stays out of the picture.
+- Gameplay screenshots: the project's own captures — `DiscoBall.jpg` for the hero, the two
+  sky shots cropped to the top half of the frame so the modded HUD stays out of the picture,
+  and `d3d-hero.png` (Chams) cropped to 16:9 below the top HUD strip.
 - UI screenshots: `Docs/readme/` in the main repository, rendered by the project's
-  `UiStand` test stand.
+  `UiStand` test stand; the profiler and Scripts-tab captures were supplied by the project
+  author and cropped as described above.
 - Generated art, OG card and CTA glow: `tools/make_assets.py`.
 - Inter and Space Grotesk: SIL Open Font License, self-hosted.

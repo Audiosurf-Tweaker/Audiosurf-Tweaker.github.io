@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Audiosurf Tweaker — skins, skies, scripts and playlists for Audiosurf</title>
-<meta name="description" content="A desktop tweaker and an in-game plugin for Audiosurf: swap texture packs and block colors without restarts, fly under music-reactive shader skies, run Lua inside the game, and let playlists start each song for you. Free, open source, unmodified game.">
+<title>Audiosurf Tweaker — skins, skies, Direct3D Lua scripting and playlists for Audiosurf</title>
+<meta name="description" content="A desktop tweaker and an in-game plugin for Audiosurf: swap texture packs and block colors without restarts, fly under music-reactive shader skies, run Lua with Direct3D 9 rendering and HLSL inside the game, and let playlists start each song for you. Free, open source, unmodified game.">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#17181b">
 <link rel="canonical" href="https://audiosurf-tweaker.github.io/">
@@ -12,7 +12,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Audiosurf Tweaker">
 <meta property="og:title" content="Audiosurf Tweaker — Audiosurf, tuned to you">
-<meta property="og:description" content="Skins, music-reactive skies, Lua scripting and playlists for the 2008 original. No modded game files, no restarts, free and open source.">
+<meta property="og:description" content="Skins, music-reactive skies, Direct3D 9 scripting in Lua and playlists for the 2008 original. No modded game files, no restarts, free and open source.">
 <meta property="og:url" content="https://audiosurf-tweaker.github.io/">
 <meta property="og:image" content="https://audiosurf-tweaker.github.io/assets/img/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -20,7 +20,7 @@
 <meta property="og:image:alt" content="Audiosurf Tweaker — Audiosurf, tuned to you">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Audiosurf Tweaker — Audiosurf, tuned to you">
-<meta name="twitter:description" content="Skins, music-reactive skies, Lua scripting and playlists for the 2008 original.">
+<meta name="twitter:description" content="Skins, music-reactive skies, Direct3D 9 scripting in Lua and playlists for the 2008 original.">
 <meta name="twitter:image" content="https://audiosurf-tweaker.github.io/assets/img/og.jpg">
 
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
@@ -46,7 +46,7 @@
   "name": "Audiosurf Tweaker",
   "applicationCategory": "GameApplication",
   "operatingSystem": "Windows 10, Windows 11",
-  "description": "A desktop tweaker and an in-game plugin for Audiosurf: texture packs, block color palettes, playlists, hidden game settings, music-reactive skybox replacements and Lua scripting inside the game.",
+  "description": "A desktop tweaker and an in-game plugin for Audiosurf: texture packs, block color palettes, playlists, hidden game settings, music-reactive skybox replacements and Lua scripting with Direct3D 9 rendering, HLSL shaders and render targets inside the game.",
   "url": "https://audiosurf-tweaker.github.io/",
   "downloadUrl": "https://github.com/Audiosurf-Tweaker/Audiosurf-Tweaker-Nightly/releases/latest",
   "softwareVersion": "nightly",
@@ -200,6 +200,7 @@
       <a class="nav__link" href="#overlay">In-game</a>
       <a class="nav__link" href="#skies">Skies</a>
       <a class="nav__link" href="#scripting">Scripting</a>
+      <a class="nav__link" href="#direct3d">Direct3D</a>
       <a class="nav__link" href="#faq">FAQ</a>
     </nav>
 
@@ -224,6 +225,7 @@
   <a class="mobile-nav__link" href="#overlay">In-game overlay</a>
   <a class="mobile-nav__link" href="#skies">Skies</a>
   <a class="mobile-nav__link" href="#scripting">Scripting</a>
+  <a class="mobile-nav__link" href="#direct3d">Direct3D scripting</a>
   <a class="mobile-nav__link" href="#safety">How it works</a>
   <a class="mobile-nav__link" href="#faq">FAQ</a>
   <a class="btn btn--primary" href="https://github.com/Audiosurf-Tweaker/Audiosurf-Tweaker-Nightly/releases/latest" data-download-link rel="noopener">
@@ -250,8 +252,10 @@
         <p class="eyebrow">For Audiosurf (2008) · Windows 10 &amp; 11</p>
         <h1 class="hero__title">Audiosurf,<span class="grad-text">tuned to you.</span></h1>
         <p class="hero__lead">
-          Swap skins without leaving the run. Fly under a sky that listens to the song. Write Lua that
-          runs inside the game. One small app and an in-game plugin — no modded game files, no restarts.
+          Swap skins without leaving the run. Fly under a sky that listens to the song. Then go inside
+          the renderer: Lua now draws in the world, compiles HLSL, replaces materials and composes
+          effects under the HUD. One small app and an in-game plugin — no modded game files,
+          no restarts.
         </p>
 
         <div class="hero__actions">
@@ -262,8 +266,8 @@
           <a class="btn btn--ghost" href="#features">See what it does</a>
         </div>
         <p class="hero__note">
-          <span data-release-name>Nightly 20261129</span> ·
-          <span data-release-size>291 MB</span> ·
+          <span data-release-name>Nightly 20261224</span> ·
+          <span data-release-size>292 MB</span> ·
           Windows x64 · one zip
         </p>
 
@@ -371,12 +375,13 @@
           <div class="bento__icon"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg></div>
           <h3 class="bento__title">The game, scriptable.</h3>
           <p class="bento__text">
-            Lua runs inside Audiosurf with the ride's live state in hand: score, the track ahead, the
-            blocks you've taken. Draw a HUD, react the instant something happens, or switch part of the
-            game's own behavior off.
+            Lua runs inside Audiosurf with the ride's live state in hand. Draw a HUD, react the instant
+            something happens, switch part of the game's own behavior off — or go beneath the HUD with
+            Direct3D 9, your own HLSL and geometry drawn in the world.
           </p>
           <div class="bento__chips bento__chips--inline">
-            <span class="chip chip--accent">Set up for AI agents</span>
+            <span class="chip chip--accent">Direct3D 9 + HLSL</span>
+            <span class="chip">Set up for AI agents</span>
             <span class="chip">Plain text files</span>
           </div>
           <div class="bento__code" aria-hidden="true">
@@ -774,6 +779,226 @@
     </div>
   </section>
 
+  <!-- =============================================================== direct3d -->
+  <section class="section band" id="direct3d">
+    <div class="container">
+      <div class="section__head reveal">
+        <p class="eyebrow">New in Lua API 11 · Direct3D 9 scripting</p>
+        <h2 class="h2">From the HUD into the renderer.</h2>
+        <p class="lead">
+          Lua used to stop at the HUD. Now a script can hook the game's own draws, compile its own
+          HLSL, add geometry to the world and compose a full-screen effect before the stock HUD —
+          with the game's depth buffer and transforms in reach.
+        </p>
+        <ul class="feature-chips">
+          <li class="chip chip--accent">Direct3D 9</li>
+          <li class="chip">HLSL shaders</li>
+          <li class="chip">Render targets</li>
+          <li class="chip">Mesh instancing</li>
+        </ul>
+      </div>
+
+      <figure class="reveal d3d-hero-shot">
+        <div class="shot">
+          <picture>
+            <source type="image/webp"
+                    srcset="assets/img/d3d-chams-1200.webp 1200w, assets/img/d3d-chams-2432.webp 2432w"
+                    sizes="(max-width: 1200px) 100vw, 1120px">
+            <img src="assets/img/d3d-chams-1200.jpg"
+                 srcset="assets/img/d3d-chams-1200.jpg 1200w, assets/img/d3d-chams-2432.jpg 2432w"
+                 sizes="(max-width: 1200px) 100vw, 1120px"
+                 width="2432" height="1368" loading="lazy" decoding="async"
+                 alt="Chams in Audiosurf: translucent cyan copies of the player ship trail along the track under a yellow-green city sky.">
+          </picture>
+        </div>
+        <figcaption class="caption">
+          Chams, an in-game script built on API 11: instanced, translucent copies of the player ship, drawn over the live run.
+        </figcaption>
+      </figure>
+
+      <div class="kinds">
+        <article class="kind reveal">
+          <div class="kind__head">
+            <svg class="icon" aria-hidden="true"><use href="#i-code"/></svg>
+            <h3>Take over a material</h3>
+          </div>
+          <p>
+            Subscribe to a Quest3D object or one geometry stream. Change sampler filtering, blend and
+            depth state, bind your own shader, or replace both HLSL stages for that draw alone — the
+            game gets its device state back afterwards.
+          </p>
+          <p class="kind__meta"><span>made with<b>Lua + HLSL</b></span><span>reaches<b>one draw</b></span></p>
+        </article>
+        <article class="kind reveal" style="--reveal-delay: 60ms">
+          <div class="kind__head">
+            <svg class="icon" aria-hidden="true"><use href="#i-cube"/></svg>
+            <h3>Add geometry to the world</h3>
+          </div>
+          <p>
+            After traffic, road, lane lines, shoulders, the player model or puzzle tiles are drawn,
+            submit your own triangles there. Replay the game's captured mesh, defer a traffic block
+            until after the road, or draw the player again as a translucent ghost from an earlier pose.
+          </p>
+          <p class="kind__meta"><span>made with<b>HLSL + Lua</b></span><span>reaches<b>objects in the scene</b></span></p>
+        </article>
+        <article class="kind reveal" style="--reveal-delay: 120ms">
+          <div class="kind__head">
+            <svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg>
+            <h3>Compose before the HUD</h3>
+          </div>
+          <p>
+            Render to your own targets, capture a silhouette of the player or traffic, blur it in an
+            offscreen pass and lay the result over the scene before Audiosurf draws its own HUD. Up to
+            four live render targets per script.
+          </p>
+          <p class="kind__meta"><span>cost<b>CPU + GPU</b></span><span>made with<b>targets + HLSL</b></span></p>
+        </article>
+      </div>
+
+      <div class="script-grid d3d-grid">
+        <div class="reveal">
+          <div class="code">
+            <div class="code__bar">
+              <span class="code__title">
+                <svg class="icon" aria-hidden="true"><use href="#i-code"/></svg>
+                first_bar.lua
+              </span>
+              <button class="copy-btn" type="button" data-copy="#d3d-sample">
+                <svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>
+                <span>Copy</span>
+              </button>
+            </div>
+<pre><code id="d3d-sample"><span class="tok-c">-- @name        My First Direct3D Bar</span>
+<span class="tok-c">-- @api         10</span>
+<span class="tok-c">-- @requires    direct3d</span>
+
+<span class="tok-k">local</span> dx = <span class="tok-f">tw.dx</span>
+<span class="tok-k">local</span> viewport = dx.structs.<span class="tok-f">viewport</span>()
+<span class="tok-k">local</span> bar = dx.structs.<span class="tok-f">vertices</span>(<span class="tok-n">4</span>)
+
+dx.<span class="tok-f">on_frame</span>(<span class="tok-k">function</span>(device, state)
+    <span class="tok-k">if</span> device.lpVtbl.<span class="tok-f">GetViewport</span>(device, viewport) ~= <span class="tok-n">0</span> <span class="tok-k">then</span>
+        <span class="tok-k">return</span>
+    <span class="tok-k">end</span>
+    <span class="tok-k">local</span> view = viewport[<span class="tok-n">0</span>]
+    <span class="tok-k">local</span> left, top = view.X, view.Y + <span class="tok-n">24</span>
+    <span class="tok-k">local</span> right, bottom = left + view.Width, top + <span class="tok-n">6</span>
+
+    <span class="tok-k">for</span> i = <span class="tok-n">0</span>, <span class="tok-n">3</span> <span class="tok-k">do</span>
+        <span class="tok-k">local</span> v = bar[i]
+        v.x = i % <span class="tok-n">2</span> == <span class="tok-n">0</span> <span class="tok-k">and</span> left <span class="tok-k">or</span> right
+        v.y = i &lt; <span class="tok-n">2</span> <span class="tok-k">and</span> top <span class="tok-k">or</span> bottom
+        v.z, v.rhw, v.color = <span class="tok-n">0</span>, <span class="tok-n">1</span>, <span class="tok-n">0xFFFF30C0</span>
+    <span class="tok-k">end</span>
+
+    state:<span class="tok-f">diffuse</span>()
+    state:<span class="tok-f">draw_primitive_up</span>(dx.constants.TRIANGLESTRIP, <span class="tok-n">2</span>, bar)
+<span class="tok-k">end</span>)</code></pre>
+          </div>
+          <p class="code-note">
+            A pink bar across the gameplay viewport, 24 pixels from the top: the first example in the
+            Direct3D guide. Save it in <code>engine\TweakerStuff\Scripts\</code>, enable it, approve it
+            in <strong>Scripts</strong>, then start a run.
+          </p>
+        </div>
+
+        <div class="reveal d3d-copy" style="--reveal-delay: 80ms">
+          <h3 class="h3">One script, every layer of the frame.</h3>
+          <ul class="script-list">
+            <li>
+              <svg class="icon" aria-hidden="true"><use href="#i-window"/></svg>
+              <div>
+                <strong>Hooks from object to frame</strong>
+                <p>Change state for a whole Quest3D object with <code>on_draw</code>, target one geometry stream with <code>on_geometry</code>, run after a supported source draw with <code>on_postprocess</code>, or draw a frame-wide pass in <code>tw.dx.on_frame</code> — after the world and before the stock HUD.</p>
+              </div>
+            </li>
+            <li>
+              <svg class="icon" aria-hidden="true"><use href="#i-bolt"/></svg>
+              <div>
+                <strong>HLSL, compiled in the background</strong>
+                <p>Submit <code>ps_2_0</code>, <code>ps_3_0</code> or <code>vs_3_0</code> source and poll it as it compiles. Bind a pixel shader, replace both stages with a <code>shader_pair</code>, and pass your own constants alongside the live World, View and Projection matrices.</p>
+              </div>
+            </li>
+            <li>
+              <svg class="icon" aria-hidden="true"><use href="#i-cube"/></svg>
+              <div>
+                <strong>Meshes that outlive the draw</strong>
+                <p>Copy geometry out of a loaded object, replay the game's captured mesh, or bake up to 24 parts into one. API 11 adds captured batches of up to 64 repeats and hardware instancing of up to 256 copies.</p>
+              </div>
+            </li>
+            <li>
+              <svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg>
+              <div>
+                <strong>Targets, silhouettes and full-screen passes</strong>
+                <p>Create script-owned render targets, capture a silhouette mask from the main pass, and run offscreen and full-screen passes inside <code>tw.dx.on_frame</code>. Targets allocate lazily, use a single sample and can be recreated after a resolution change or device reset; clear or fully overwrite them before sampling.</p>
+              </div>
+            </li>
+          </ul>
+          <div class="script-actions">
+            <a class="link-arrow" href="https://github.com/Audiosurf-Tweaker/Audiosurf-Tweaker/blob/HEAD/Docs/scripting/direct3d.md" rel="noopener">
+              Direct3D 9 guide <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+            </a>
+            <a class="link-arrow" href="https://github.com/Audiosurf-Tweaker/Audiosurf-Tweaker/blob/HEAD/Docs/scripting/api-reference.md#direct3d-9" rel="noopener">
+              Full API reference <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="agent-callout reveal d3d-callout">
+        <svg class="icon" aria-hidden="true"><use href="#i-bolt"/></svg>
+        <div>
+          <strong>New: an in-game Lua and Direct3D profiler.</strong>
+          <p>
+            <b>Scripts → Profiler</b> in the overlay records up to 15 seconds of completed engine
+            frames while you play. Stop to land on the slowest one, then pick a script to see the call
+            count, total time and mean time for each callback type. Under <b>D3D details</b> its
+            native <code>on_postprocess</code> work is broken down further: shader-pair preparation,
+            captured data, state changes, draw submission and instance uploads. GPU execution time is
+            measured separately.
+          </p>
+          <a class="link-arrow" href="https://github.com/Audiosurf-Tweaker/Audiosurf-Tweaker/blob/HEAD/Docs/scripting/limits.md#in-game-profiler" rel="noopener">
+            How to read the profiler <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <figure class="reveal d3d-screen d3d-profiler-shot">
+        <div class="shot">
+          <img src="assets/img/profiler-dark.png" width="1312" height="837" loading="lazy" decoding="async"
+               alt="Scripts → Profiler in the Tweaker overlay: a 15-second frame chart, a selected script, its callbacks and the D3D details table for Chams.">
+        </div>
+        <figcaption class="caption">
+          Scripts → Profiler with Chams selected: per-callback timing above, the Direct3D operations and their CPU cost below.
+        </figcaption>
+      </figure>
+
+      <div class="note reveal d3d-note">
+        <p class="note__label">
+          <svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>
+          A Direct3D script asks first
+        </p>
+        <p>
+          A script that declares <code>@requires direct3d</code> starts disabled. Enabling it asks for
+          approval, pinned to the SHA-256 of that exact file; disabling it or changing the file clears
+          the approval. Scoped state is restored after each callback or draw, and a script that keeps
+          failing or overruns is paused like any other — but the scripting environment is not a
+          sandbox against code written to be malicious. Read a script before you approve it.
+        </p>
+      </div>
+
+      <figure class="reveal d3d-screen d3d-approval-shot">
+        <div class="shot">
+          <img src="assets/img/d3d-approval.png" width="1398" height="398" loading="lazy" decoding="async"
+               alt="The Scripts tab in Audiosurf Tweaker: the 3D Tweaks and Chams rows show a yellow Dangerous Script badge next to their status chips.">
+        </div>
+        <figcaption class="caption">
+          The Scripts tab flags every script that asks for Direct3D with a Dangerous Script badge; enabling one asks for approval for that exact file.
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
   <!-- ================================================================ gallery
        EXTENSION POINT — community showcase.
 
@@ -836,7 +1061,7 @@
           <h3>Your data stays on your disk</h3>
           <p>
             Skins, palettes, playlists, scripts and settings never leave the machine. Leaderboards get
-            the score the game itself reports — not anything a script draws on top.
+            the score the game itself reports — not anything a script draws or renders on top.
           </p>
         </article>
       </div>
@@ -848,9 +1073,11 @@
             Read this before you trust a script
           </p>
           <p>
-            What ships with the Tweaker is tools and cosmetics. What you or anyone else writes on top
-            of it is your own responsibility: there is no sandbox against a malicious script, so running
-            someone else's is trusting them, the same as running any other program they sent you.
+            Direct3D scripts go further into the renderer, so they start disabled and need your
+            approval first — pinned to the SHA-256 of that exact file. What ships with the Tweaker is
+            tools and cosmetics. What you or anyone else writes on top of it is your own
+            responsibility: there is no sandbox against a malicious script, so running someone else's
+            is trusting them, the same as running any other program they sent you.
             <a href="https://github.com/Audiosurf-Tweaker/Audiosurf-Tweaker/blob/HEAD/Docs/scripting/limits.md" rel="noopener">Limits, safety and performance</a>
             says it without varnish.
           </p>
@@ -893,8 +1120,8 @@
             </span>
           </div>
           <p class="download__meta">
-            <b data-release-name>Nightly 20261129</b> · <span data-release-size>291 MB</span> ·
-            Windows x64 · <span data-release-date>29 November 2026</span>
+            <b data-release-name>Nightly 20261224</b> · <span data-release-size>292 MB</span> ·
+            Windows x64 · <span data-release-date>24 December 2026</span>
           </p>
           <p class="download__update">
             <svg class="icon" aria-hidden="true"><use href="#i-bolt"/></svg>
@@ -957,13 +1184,15 @@
           <summary>Is this a cheat? Will it affect my leaderboard scores?<span class="faq__icon" aria-hidden="true"></span></summary>
           <div class="faq__body">
             <p>
-              Everything the Tweaker comes with is tools and cosmetics: skins, colors, playlists, an
-              overlay. It doesn't patch Audiosurf or touch its memory, and the plugin draws on top of
-              the game without changing how it plays.
+              Everything the Tweaker ships with is tools and cosmetics: skins, colors, playlists, an
+              overlay, and Lua that draws a HUD or a Direct3D effect. The desktop app talks to
+              Audiosurf's own debug protocol; the plugin loads inside the game to draw and render.
             </p>
             <p>
-              What you write yourself is your own business and your own responsibility. And the score
-              that reaches a leaderboard is the one the game itself reports.
+              What you write yourself is your own business and your own responsibility. A script that
+              only draws changes nothing on the leaderboard; one that changes the game's logic changes
+              the score the game itself reports. Direct3D scripts ask for approval first — an approval
+              tied to the SHA-256 of that exact file.
             </p>
           </div>
         </details>
@@ -985,7 +1214,9 @@
             <p>
               Not to use it. Skins, colors, playlists, tweaks and picking a sky are all mouse work.
               Writing your own script or your own sky is where code comes in — Lua for a script, HLSL
-              for a sky's shader, and a little Lua again for the clouds in a package.
+              for a sky's shader, and a little Lua again for the clouds in a package. A script can go
+              further still: Direct3D 9 drawing, HLSL shaders and render targets are documented in the
+              same manual.
             </p>
             <p>
               If you would rather not, <strong>Script Dev → Set up for AI agents</strong> prepares a
@@ -1017,9 +1248,17 @@
           <summary>Will it slow the game down?<span class="faq__icon" aria-hidden="true"></span></summary>
           <div class="faq__body">
             <p>
-              The overlay only draws while it is open, and every script shows its cost in the Scripts tab.
-              A script that keeps failing or keeps costing too much is paused on its own, and the others
-              keep running.
+              The overlay only draws while it is open, and every script shows its cost in the Scripts
+              tab. A script that keeps failing, or averages more than 4 ms per frame for 120 frames,
+              is paused on its own; the others keep running.
+            </p>
+            <p>
+              And when a number is not enough, the new in-game profiler (<strong>Scripts → Profiler</strong>)
+              records up to 15 seconds of completed frames, stops on the slowest and shows the call
+              count, total time and mean time for each script and callback type. For Direct3D scripts,
+              <strong>D3D details</strong> splits the native work into shader-pair preparation,
+              captured data, state changes, draw submission and instance uploads. GPU execution time is
+              a separate measurement.
             </p>
           </div>
         </details>
@@ -1050,8 +1289,10 @@
               <a href="https://github.com/Audiosurf-Tweaker/Audiosurf-Tweaker/blob/HEAD/Docs/texturing.md" rel="noopener">texture packs</a>,
               <a href="https://github.com/Audiosurf-Tweaker/Audiosurf-Tweaker/blob/HEAD/Docs/skyboxes.md" rel="noopener">sky packages</a> and
               <a href="https://github.com/Audiosurf-Tweaker/Audiosurf-Tweaker/blob/HEAD/Docs/scripting.md" rel="noopener">Lua scripting</a>,
-              plus the developers' notes on how the game works inside. The tools the shipped content was
-              made with ship too.
+              including a
+              <a href="https://github.com/Audiosurf-Tweaker/Audiosurf-Tweaker/blob/HEAD/Docs/scripting/direct3d.md" rel="noopener">Direct3D 9 guide</a>
+              with worked Lua examples, plus the developers' notes on how the game works inside. The
+              tools the shipped content was made with ship too.
             </p>
           </div>
         </details>
@@ -1125,6 +1366,7 @@
           <a class="footer__link" href="#overlay">In-game overlay</a>
           <a class="footer__link" href="#skies">Skybox Replacer</a>
           <a class="footer__link" href="#scripting">Lua scripting</a>
+          <a class="footer__link" href="#direct3d">Direct3D scripting</a>
           <a class="footer__link" href="#download">Download</a>
         </div>
       </nav>
@@ -1133,6 +1375,7 @@
         <h3 class="footer__title">Read</h3>
         <div class="footer__links">
           <a class="footer__link" href="https://github.com/Audiosurf-Tweaker/Audiosurf-Tweaker/blob/HEAD/Docs/scripting.md" rel="noopener">Scripting manual <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+          <a class="footer__link" href="https://github.com/Audiosurf-Tweaker/Audiosurf-Tweaker/blob/HEAD/Docs/scripting/direct3d.md" rel="noopener">Direct3D 9 guide <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
           <a class="footer__link" href="https://github.com/Audiosurf-Tweaker/Audiosurf-Tweaker/blob/HEAD/Docs/skyboxes.md" rel="noopener">Sky manual <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
           <a class="footer__link" href="https://github.com/Audiosurf-Tweaker/Audiosurf-Tweaker/blob/HEAD/Docs/texturing.md" rel="noopener">Texture packs <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
           <a class="footer__link" href="https://github.com/Audiosurf-Tweaker/Audiosurf-Tweaker/blob/HEAD/Docs/internals.md" rel="noopener">How Audiosurf works inside <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>

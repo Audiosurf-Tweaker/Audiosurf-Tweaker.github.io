@@ -51,7 +51,7 @@
   });
 
   window.addEventListener('resize', () => {
-    if (window.innerWidth > 900) setMenu(false);
+    if (window.innerWidth > 1040) setMenu(false);
   });
 
   /* ------------------------------------------------------ reveal on scroll */
