@@ -24,10 +24,13 @@
 <meta name="twitter:image" content="https://audiosurf-tweaker.github.io/assets/img/og.jpg">
 
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="assets/css/fonts.css" as="style">
-<link rel="stylesheet" href="assets/css/fonts.css">
-<link rel="stylesheet" href="assets/css/tokens.css">
-<link rel="stylesheet" href="assets/css/site.css">
+<!-- GitHub Pages serves these with max-age=600. The ?v= value is the SHA-256
+     prefix of the file (tools/audit.py checks it), so a fresh page never pairs
+     with a stylesheet from an earlier deploy. Bump a value after editing it. -->
+<link rel="preload" href="assets/css/fonts.css?v=22a455dbb07b" as="style">
+<link rel="stylesheet" href="assets/css/fonts.css?v=22a455dbb07b">
+<link rel="stylesheet" href="assets/css/tokens.css?v=b6659f109655">
+<link rel="stylesheet" href="assets/css/site.css?v=712367a516ca">
 <link rel="preload" as="image" type="image/webp" fetchpriority="high"
       href="assets/img/hero-1600.webp"
       imagesrcset="assets/img/hero-960.webp 960w, assets/img/hero-1600.webp 1600w, assets/img/hero-2560.webp 2560w"
@@ -1404,6 +1407,6 @@ dx.<span class="tok-f">on_frame</span>(<span class="tok-k">function</span>(devic
   </div>
 </footer>
 
-<script src="assets/js/main.js" defer></script>
+<script src="assets/js/main.js?v=9b92b743d629" defer></script>
 </body>
 </html>

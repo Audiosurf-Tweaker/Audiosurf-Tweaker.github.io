@@ -101,6 +101,13 @@ Two deliberate departures, both commented where they live:
   upgrades every `[data-download-link]` to the direct `.zip`, while filling
   `[data-release-name]`, `[data-release-size]` and `[data-release-date]`. The static
   values in the HTML are the correct fallback when the API is rate-limited.
+- **Cache busting.** GitHub Pages sends `Cache-Control: max-age=600` for every file. With no
+  build step, the CSS and JS URLs used to survive a deploy unchanged, so a fresh HTML file
+  could pair with a stylesheet cached from the previous deploy for up to ten minutes — the
+  Direct3D first deploy showed exactly that. Every local stylesheet and script link now carries
+  `?v=<sha256 prefix>`; `tools/audit.py` fails if the value is missing or stale and prints the
+  exact `?v=` to paste. After editing `fonts.css`, `tokens.css`, `site.css` or `main.js`, run
+  the audit and update the link. A hard refresh clears a page that is already cached.
 - **Screenshots** in the tab showcase are 1200×720 PNGs straight from
   `Docs/readme/*-dark.png` in the main repository. To refresh them:
 
