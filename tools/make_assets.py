@@ -11,6 +11,7 @@ Inputs
   main page screenshots/d3d-approval.png     the Scripts tab capture (1398x692)
   main page screenshots/puzzlepro-hud.jpg    PuzzlePRO HUD in game (2560x1440)
   main page screenshots/nano-neon-discoball.jpg  Nano Neon in game (1920x1080)
+  main page screenshots/canvas.jpg           Canvas in game (2560x1440)
 
 Outputs (assets/img/)
   hero-2560.jpg / hero-1600.jpg / hero-960.jpg   srcset ladder for the hero
@@ -21,6 +22,7 @@ Outputs (assets/img/)
   d3d-approval.png                               Scripts tab, cropped to the badge rows
   puzzlepro-hud-1200.jpg / .webp                 PuzzlePRO HUD card shot
   nano-neon-1200.jpg / .webp                     Nano Neon card shot
+  canvas-1200.jpg / .webp                        Canvas card shot
   cta-glow.jpg                                   decorative glow for the closing CTA
 """
 
@@ -49,6 +51,7 @@ D3D_APPROVAL_CROP = (0, 0, 1398, 398)
 PAGE_SHOTS = [
     ("puzzlepro-hud", "puzzlepro-hud.jpg", (64, 72, 2496, 1440)),  # 2432x1368
     ("nano-neon", "nano-neon-discoball.jpg", (48, 54, 1872, 1080)),  # 1824x1026
+    ("canvas", "canvas.jpg", (64, 72, 2496, 1440)),  # 2432x1368
 ]
 
 TEAL = (45, 212, 191)

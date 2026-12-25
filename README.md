@@ -192,10 +192,8 @@ tokens; `assets/css/pages.css` is loaded only on them. Their labels were written
   3D Tweaks is a separate repo. Neither is labelled as shipped.
 - **`/skyboxes/`** — Canvas ships in the build. Nano Neon is in the `Skyboxes` repository
   on main (the build's submodule pointer predates it); `Skyboxes` pins both. Nano Neon's
-  in-game and shader-only captures come from its `media/` folder. Canvas has no capture
-  in its repository: its card is a CSS colour panel drawn from the two halves its README
-  describes, and the page says so in a footnote. A real Canvas screenshot is still
-  welcome.
+  in-game and shader-only captures come from its `media/` folder; the Canvas in-game
+  capture was supplied by the project author.
 - **`/skins/`** — all 17 packs from `BundledSkins` (15 `.askin2`, 2 `.tasp`). Each cover
   is read from the archive's `manifest.json` (`Cover`, else the first `Previews` entry),
   cropped to 16:9 and written as 800×450 WebP + JPEG in `assets/img/skins/<slug>.*`.
@@ -208,9 +206,9 @@ tokens; `assets/css/pages.css` is loaded only on them. Their labels were written
 
   The script prints each pack's name, format and preview count. The 17 cards in
   `skins/index.html` are hand-written, so update that list when a pack is added or renamed.
-- **Card shots.** `main page screenshots/puzzlepro-hud.jpg` and `nano-neon-discoball.jpg`
-  are the raw captures. `make_assets.py` crops both to 16:9 below the top HUD/FPS strip
-  and writes `puzzlepro-hud-1200.*` / `nano-neon-1200.*`; the three
+- **Card shots.** `main page screenshots/puzzlepro-hud.jpg`, `nano-neon-discoball.jpg` and
+  `canvas.jpg` are the raw captures. `make_assets.py` crops all three to 16:9 below the top
+  HUD/FPS strip and writes the `*-1200.*` pairs; the three
   `nano-neon-{quiet,level,up}.jpg` shader-only renders are copied from the Nano Neon
   repository as they are. Chams reuses the existing `d3d-chams-1200.*`; Uncoloured
   Particles and 3D Tweaks have no real capture and use the illustrated icon panels.
@@ -252,8 +250,7 @@ page itself and repeated here:
   Nightly 20261224: only PuzzlePRO HUD, Uncoloured Particles and Canvas are named as in that
   build, Chams and 3D Tweaks are labelled org repositories, and Nano Neon is described as
   ahead of the build. Update those labels when a nightly changes rather than letting them
-  imply more than the release carries. The Canvas panel is explicitly an illustration, not a
-  capture.
+  imply more than the release carries.
 
 If you add a feature block, check it against `Docs/` in the main repository before writing a verb
 that promises work the user cannot do.
@@ -290,8 +287,8 @@ Reads `main page screenshots/DiscoBall.jpg` and writes the hero ladder
 `skybox-{city,aurora}.{jpg,webp}` from the two sky captures at 1280×720, cuts the 16:9
 `d3d-chams-*.{jpg,webp}` ladder from `d3d-hero.png` and the badge-row
 `d3d-approval.png`, copies the profiler screenshot, cuts the 1200 px
-`puzzlepro-hud-1200.*` and `nano-neon-1200.*` card shots, and writes `og.jpg` and
-`cta-glow.jpg`. Needs Pillow and NumPy. Skin covers have their own script
+`puzzlepro-hud-1200.*`, `nano-neon-1200.*` and `canvas-1200.*` card shots, and writes
+`og.jpg` and `cta-glow.jpg`. Needs Pillow and NumPy. Skin covers have their own script
 (`tools/make_skin_previews.py`) because their source is the BundledSkins archives.
 
 ## Refreshing the UI screenshots
@@ -352,12 +349,12 @@ affiliated with him or with Valve.
   sky shots cropped to the top half of the frame so the modded HUD stays out of the picture,
   and `d3d-hero.png` (Chams) cropped to 16:9 below the top HUD strip. The PuzzlePRO HUD
   capture comes from the `puzzlepro_hud` repository's docs; the Nano Neon gameplay and
-  shader-only captures come from the `Nano-Neon` repository's `media/`.
+  shader-only captures come from the `Nano-Neon` repository's `media/`; the Canvas
+  capture was supplied by the project author.
 - UI screenshots: `Docs/readme/` in the main repository, rendered by the project's
   `UiStand` test stand; the profiler and Scripts-tab captures were supplied by the project
   author and cropped as described above.
 - Skin covers: the `Cover`/first `Previews` images inside each archive in `BundledSkins`,
   extracted by `tools/make_skin_previews.py`.
-- Generated art, OG card and CTA glow: `tools/make_assets.py` (the Canvas colour panel is
-  CSS in `pages.css`, not an image).
+- Generated art, OG card and CTA glow: `tools/make_assets.py`.
 - Inter and Space Grotesk: SIL Open Font License, self-hosted.

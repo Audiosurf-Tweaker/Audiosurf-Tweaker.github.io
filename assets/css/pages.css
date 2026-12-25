@@ -200,59 +200,6 @@
   stroke-width: 1.25;
 }
 
-/* Canvas has no gameplay capture in its repository yet. This is a typographic
-   colour panel built from the two halves its README describes, not a screenshot. */
-.hub-card__art--canvas {
-  display: block;
-  background:
-    radial-gradient(55% 55% at 50% 67%, rgba(255, 111, 60, 0.9) 0%, rgba(255, 147, 73, 0.5) 28%, transparent 68%),
-    linear-gradient(180deg, #0b2e3d 0%, #0d4753 32%, #14616a 47%, #163238 50%, #3e1115 50.5%, #1a0a0d 100%);
-}
-
-.hub-card__art--canvas::before {
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 29%;
-  aspect-ratio: 1;
-  translate: -50% -52%;
-  border-radius: 50%;
-  background: radial-gradient(circle, #0b0908 0 57%, #ffbd72 58% 63%, #ff7d45 64% 69%, transparent 70%);
-  filter: blur(1px);
-  opacity: 0.95;
-}
-
-.hub-card__art--canvas::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image: repeating-linear-gradient(90deg, transparent 0 11px, rgba(94, 234, 212, 0.08) 11px 12px);
-  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.5), transparent 48%);
-  -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.5), transparent 48%);
-  opacity: 0.6;
-}
-
-.hub-card__art--canvas span {
-  position: absolute;
-  z-index: 1;
-  left: 20px;
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
-.hub-card__art--canvas span:first-child {
-  top: 18px;
-  color: var(--accent-text);
-}
-
-.hub-card__art--canvas span:last-child {
-  bottom: 18px;
-  color: #ffb19a;
-}
-
 .hub-card__body {
   display: flex;
   flex: 1;
