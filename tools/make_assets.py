@@ -9,6 +9,8 @@ Inputs
   main page screenshots/d3d-hero.png         Direct3D gameplay capture (2560x1440)
   main page screenshots/profiler-dark.png     the in-game profiler panel (1312x837)
   main page screenshots/d3d-approval.png     the Scripts tab capture (1398x692)
+  main page screenshots/puzzlepro-hud.jpg    PuzzlePRO HUD in game (2560x1440)
+  main page screenshots/nano-neon-discoball.jpg  Nano Neon in game (1920x1080)
 
 Outputs (assets/img/)
   hero-2560.jpg / hero-1600.jpg / hero-960.jpg   srcset ladder for the hero
@@ -17,6 +19,8 @@ Outputs (assets/img/)
   d3d-chams-2432.* / d3d-chams-1200.*           16:9 Direct3D gameplay capture
   profiler-dark.png                              in-game Lua + Direct3D profiler
   d3d-approval.png                               Scripts tab, cropped to the badge rows
+  puzzlepro-hud-1200.jpg / .webp                 PuzzlePRO HUD card shot
+  nano-neon-1200.jpg / .webp                     Nano Neon card shot
   cta-glow.jpg                                   decorative glow for the closing CTA
 """
 
@@ -39,6 +43,13 @@ D3D_HERO_CROP = (64, 72, 2496, 1440)  # 2432x1368
 # The supplied Scripts-tab capture also shows a runtime warning below the badge
 # rows. The crop stops above it; the full capture stays in main page screenshots/.
 D3D_APPROVAL_CROP = (0, 0, 1398, 398)
+
+# Card shots for the inner hub pages. Both are cut below the app's FPS watermark
+# and the top HUD strip, then kept at 16:9; the raw captures stay beside them.
+PAGE_SHOTS = [
+    ("puzzlepro-hud", "puzzlepro-hud.jpg", (64, 72, 2496, 1440)),  # 2432x1368
+    ("nano-neon", "nano-neon-discoball.jpg", (48, 54, 1872, 1080)),  # 1824x1026
+]
 
 TEAL = (45, 212, 191)
 CYAN = (34, 211, 238)
@@ -235,6 +246,26 @@ def make_d3d_shots() -> None:
     )
 
 
+def make_page_shots() -> None:
+    for name, source, box in PAGE_SHOTS:
+        img = Image.open(D3D_SRC / source).convert("RGB").crop(box)
+        ratio = img.width / img.height
+        if abs(ratio - 16 / 9) > 0.001:
+            raise SystemExit(f"{source}: crop is {img.size}, expected 16:9")
+        img = fit_width(img, 1200)
+        img.save(OUT / f"{name}-1200.jpg", quality=84, optimize=True, progressive=True)
+        img.save(OUT / f"{name}-1200.webp", quality=82, method=6)
+        print(
+            "page shot",
+            name,
+            "->",
+            (OUT / f"{name}-1200.jpg").stat().st_size // 1024,
+            "KB jpg /",
+            (OUT / f"{name}-1200.webp").stat().st_size // 1024,
+            "KB webp",
+        )
+
+
 def make_cta_glow() -> None:
     """Wide, very soft teal bloom for the closing call to action."""
     w, h = 1600, 800
@@ -255,4 +286,5 @@ if __name__ == "__main__":
     make_og()
     make_sky_shots()
     make_d3d_shots()
+    make_page_shots()
     make_cta_glow()

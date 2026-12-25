@@ -35,21 +35,28 @@ relative, so the site also works under a sub-path if it ever needs to.
 ## What is in here
 
 ```
-index.html                 the whole page, sections in reading order
+index.html                 landing page, sections in reading order
+scripts/index.html         scripts overview — the shipped pair and the org repositories
+skyboxes/index.html        Canvas and Nano Neon overview
+skins/index.html           the 17-pack bundled skin gallery
 assets/
   css/fonts.css            @font-face for the two self-hosted families
   css/tokens.css           the design tokens: palette, type scale, spacing, motion
-  css/site.css             layout, components, one block per section
+  css/site.css             landing page layout and components
+  css/pages.css            inner pages: page head, hub cards, skin gallery
   js/main.js               header state, tabs, FAQ, copy, reveal, live version
-  img/                     hero ladder (jpg + webp), UI screenshots, generated art
+  img/                     hero ladder, UI screenshots, generated art, page shots
+  img/skins/               17 extracted skin covers (jpg + webp, 800×450)
   fonts/                   Inter and Space Grotesk, woff2, self-hosted
 tools/
-  make_assets.py           regenerates the hero ladder, OG card, sky crops, CTA glow
-  shoot.mjs                renders the page to .preview/ over the DevTools protocol
-  audit.py                 checks local links, anchors, assets and alt text
+  make_assets.py           regenerates hero, OG, sky crops, D3D/page shots, CTA glow
+  make_skin_previews.py    extracts covers from the BundledSkins archives
+  stamp_assets.py          refreshes the ?v= content hash on every CSS/JS link
+  shoot.mjs                renders the landing and hub pages to .preview/
+  audit.py                 checks links, anchors, assets, alt text and ?v= hashes
   probe-metadata.py        calls TweakerNative's reader on synthetic audio, for diagnosis
-main page screenshots/     the source gameplay screenshot (not referenced by the page)
-content-source/            git-ignored clone of the upstream main, the source for content passes
+main page screenshots/     raw captures used by the generators (not served by the page)
+content-source/            git-ignored clones of org repos, the source for content passes
 url.txt                    the organization URL, kept for reference
 ```
 
@@ -92,7 +99,7 @@ Two deliberate departures, both commented where they live:
 
 ## Editing content
 
-- **Copy** lives in `index.html`, in the order it appears on the page.
+- **Copy** lives in `index.html` and the three `*/index.html` overview pages, in reading order.
 - **Colors, spacing, radii, shadows** live in `assets/css/tokens.css`. Nothing in
   `site.css` hardcodes a color.
 - **The download button** points at
@@ -105,9 +112,10 @@ Two deliberate departures, both commented where they live:
   build step, the CSS and JS URLs used to survive a deploy unchanged, so a fresh HTML file
   could pair with a stylesheet cached from the previous deploy for up to ten minutes — the
   Direct3D first deploy showed exactly that. Every local stylesheet and script link now carries
-  `?v=<sha256 prefix>`; `tools/audit.py` fails if the value is missing or stale and prints the
-  exact `?v=` to paste. After editing `fonts.css`, `tokens.css`, `site.css` or `main.js`, run
-  the audit and update the link. A hard refresh clears a page that is already cached.
+  `?v=<sha256 prefix>`. After editing `fonts.css`, `tokens.css`, `site.css`, `pages.css` or
+  `main.js`, run `python tools/stamp_assets.py` (it rewrites every page, subpages included) and
+  `python tools/audit.py`; the audit fails if any value is missing or stale. A hard refresh
+  clears a page that is already cached.
 - **Screenshots** in the tab showcase are 1200×720 PNGs straight from
   `Docs/readme/*-dark.png` in the main repository. To refresh them:
 
@@ -172,6 +180,44 @@ The three supplied captures sit in `main page screenshots/` exactly as they arri
 The optional before/after traffic-material shot (`d3d-material.png`) was not supplied and
 is not on the page.
 
+### Content overview pages: /scripts/, /skyboxes/, /skins/
+
+Three static pages live beside the landing page and share its header, footer and design
+tokens; `assets/css/pages.css` is loaded only on them. Their labels were written against
+**Nightly 20261224** and the repositories as they stood on 2026-12-25:
+
+- **`/scripts/`** — PuzzlePRO HUD and Uncoloured Particles are the bundled set named by the
+  build. Chams (v0.13.2, API 11) and 3D Tweaks (v0.1.0, API 8) are experimental Direct3D
+  scripts in their own repositories: `Scripts-n-Mods` gained Chams after the build, and
+  3D Tweaks is a separate repo. Neither is labelled as shipped.
+- **`/skyboxes/`** — Canvas ships in the build. Nano Neon is in the `Skyboxes` repository
+  on main (the build's submodule pointer predates it); `Skyboxes` pins both. Nano Neon's
+  in-game and shader-only captures come from its `media/` folder. Canvas has no capture
+  in its repository: its card is a CSS colour panel drawn from the two halves its README
+  describes, and the page says so in a footnote. A real Canvas screenshot is still
+  welcome.
+- **`/skins/`** — all 17 packs from `BundledSkins` (15 `.askin2`, 2 `.tasp`). Each cover
+  is read from the archive's `manifest.json` (`Cover`, else the first `Previews` entry),
+  cropped to 16:9 and written as 800×450 WebP + JPEG in `assets/img/skins/<slug>.*`.
+  The browser only gets those static files; it never unpacks an archive. Refresh with:
+
+  ```bash
+  git clone --depth 1 https://github.com/Audiosurf-Tweaker/BundledSkins.git content-source/bundled-skins
+  python tools/make_skin_previews.py
+  ```
+
+  The script prints each pack's name, format and preview count. The 17 cards in
+  `skins/index.html` are hand-written, so update that list when a pack is added or renamed.
+- **Card shots.** `main page screenshots/puzzlepro-hud.jpg` and `nano-neon-discoball.jpg`
+  are the raw captures. `make_assets.py` crops both to 16:9 below the top HUD/FPS strip
+  and writes `puzzlepro-hud-1200.*` / `nano-neon-1200.*`; the three
+  `nano-neon-{quiet,level,up}.jpg` shader-only renders are copied from the Nano Neon
+  repository as they are. Chams reuses the existing `d3d-chams-1200.*`; Uncoloured
+  Particles and 3D Tweaks have no real capture and use the illustrated icon panels.
+- **Tooling.** `audit.py` now scans all four HTML pages, checks cross-page anchors and
+  the `?v=` hashes; `shoot.mjs` also renders the three hubs at 1440×900 and 390×844.
+  The copy lives in each page's `index.html`.
+
 ## What the page deliberately does not claim
 
 Marketing copy drifts from the product faster than docs do, so the honest limits are stated in the
@@ -202,6 +248,12 @@ page itself and repeated here:
   and compatible main-player geometry; object postprocessing also reaches the road, lane and
   shoulder lines and puzzle tiles. The page says "supported source draw" where that matters and does
   not imply any arbitrary mesh can be copied or replaced.
+- **The overview pages are a snapshot, not a live catalogue.** Shipping labels are tied to
+  Nightly 20261224: only PuzzlePRO HUD, Uncoloured Particles and Canvas are named as in that
+  build, Chams and 3D Tweaks are labelled org repositories, and Nano Neon is described as
+  ahead of the build. Update those labels when a nightly changes rather than letting them
+  imply more than the release carries. The Canvas panel is explicitly an illustration, not a
+  capture.
 
 If you add a feature block, check it against `Docs/` in the main repository before writing a verb
 that promises work the user cannot do.
@@ -237,8 +289,10 @@ Reads `main page screenshots/DiscoBall.jpg` and writes the hero ladder
 (which are in `main page screenshots/` alongside it), crops
 `skybox-{city,aurora}.{jpg,webp}` from the two sky captures at 1280×720, cuts the 16:9
 `d3d-chams-*.{jpg,webp}` ladder from `d3d-hero.png` and the badge-row
-`d3d-approval.png`, copies the profiler screenshot, and writes `og.jpg` and `cta-glow.jpg`.
-Needs Pillow and NumPy.
+`d3d-approval.png`, copies the profiler screenshot, cuts the 1200 px
+`puzzlepro-hud-1200.*` and `nano-neon-1200.*` card shots, and writes `og.jpg` and
+`cta-glow.jpg`. Needs Pillow and NumPy. Skin covers have their own script
+(`tools/make_skin_previews.py`) because their source is the BundledSkins archives.
 
 ## Refreshing the UI screenshots
 
@@ -286,7 +340,8 @@ node tools/shoot.mjs .preview
 full-page and per-section PNGs — desktop (1440×900) and mobile (390×844) — plus a few
 interaction states (a switched tab, an open FAQ answer, the mobile menu). `.preview/` is
 git-ignored. It needs Node 22+ for the global `WebSocket`, and Chrome; set `CHROME=` if
-it lives somewhere unusual.
+it lives somewhere unusual. It also opens `/scripts/`, `/skyboxes/` and `/skins/` and
+writes `full-<slug>-desktop.png` and `full-<slug>-mobile.png` for each.
 
 ## Credits
 
@@ -295,9 +350,14 @@ affiliated with him or with Valve.
 
 - Gameplay screenshots: the project's own captures — `DiscoBall.jpg` for the hero, the two
   sky shots cropped to the top half of the frame so the modded HUD stays out of the picture,
-  and `d3d-hero.png` (Chams) cropped to 16:9 below the top HUD strip.
+  and `d3d-hero.png` (Chams) cropped to 16:9 below the top HUD strip. The PuzzlePRO HUD
+  capture comes from the `puzzlepro_hud` repository's docs; the Nano Neon gameplay and
+  shader-only captures come from the `Nano-Neon` repository's `media/`.
 - UI screenshots: `Docs/readme/` in the main repository, rendered by the project's
   `UiStand` test stand; the profiler and Scripts-tab captures were supplied by the project
   author and cropped as described above.
-- Generated art, OG card and CTA glow: `tools/make_assets.py`.
+- Skin covers: the `Cover`/first `Previews` images inside each archive in `BundledSkins`,
+  extracted by `tools/make_skin_previews.py`.
+- Generated art, OG card and CTA glow: `tools/make_assets.py` (the Canvas colour panel is
+  CSS in `pages.css`, not an image).
 - Inter and Space Grotesk: SIL Open Font License, self-hosted.

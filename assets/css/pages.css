@@ -1,0 +1,470 @@
+/* ============================================================================
+   Inner overview pages — /scripts/, /skyboxes/ and /skins/.
+   Loaded after site.css. Header, footer, buttons, chips, notes and reveal
+   animation are the landing page's; this file only adds the page head, the
+   content cards and the skin gallery.
+   ============================================================================ */
+
+.page-main {
+  padding-top: calc(var(--header-h) + clamp(38px, 6vw, 88px));
+  padding-bottom: clamp(56px, 8vw, 110px);
+  background: radial-gradient(70% 380px at 12% 0, rgba(45, 212, 191, 0.07), transparent 70%);
+}
+
+/* The scrollspy only knows the landing page's anchors, so the current hub
+   marks itself with aria-current rather than the is-active class. */
+.nav__link[aria-current="page"] {
+  color: var(--text);
+  background: rgba(232, 233, 236, 0.05);
+}
+
+.nav__link[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 3px;
+  height: 1.5px;
+  border-radius: 2px;
+  background: var(--grad-accent);
+}
+
+.mobile-nav__link[aria-current="page"] {
+  color: var(--accent-text);
+}
+
+.page-head {
+  max-width: 880px;
+}
+
+.crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 26px;
+  font-size: var(--fs-xs);
+  color: var(--faint);
+}
+
+.crumbs a {
+  color: var(--muted);
+  text-decoration: none;
+  transition: color var(--dur) var(--ease);
+}
+
+.crumbs a:hover {
+  color: var(--text);
+}
+
+.crumbs [aria-hidden="true"] {
+  opacity: 0.55;
+}
+
+.page-head .eyebrow {
+  margin-bottom: 16px;
+}
+
+.page-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 1.35rem + 4.3vw, 4.35rem);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.page-head .lead {
+  max-width: 62ch;
+  margin-top: 22px;
+}
+
+.page-head .feature-chips {
+  margin-top: 26px;
+}
+
+.page-block {
+  margin-top: clamp(48px, 6vw, 78px);
+}
+
+.page-block + .page-block {
+  padding-top: clamp(40px, 5vw, 60px);
+  border-top: 1px solid var(--border-hair);
+}
+
+.page-block__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px 32px;
+  margin-bottom: var(--gap);
+}
+
+.page-block__head .eyebrow {
+  margin-bottom: 12px;
+}
+
+.block-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 1.3rem + 1.4vw, 2.4rem);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.block-note {
+  max-width: 39ch;
+  font-size: var(--fs-sm);
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+/* ------------------------------------------------------------- content cards */
+
+.hub-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gap);
+  align-items: stretch;
+}
+
+.hub-grid--single {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.hub-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--r-lg);
+  background: var(--surface-2);
+  transition: border-color var(--dur) var(--ease);
+}
+
+.hub-card:hover {
+  border-color: var(--accent-border);
+}
+
+.hub-card--wide {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+}
+
+.hub-card--wide .hub-card__media,
+.hub-card--wide .hub-card__art {
+  aspect-ratio: auto;
+  border-right: 1px solid var(--border-hair);
+  border-bottom: 0;
+}
+
+.hub-card--wide .hub-card__media picture {
+  display: block;
+  height: 100%;
+}
+
+.hub-card__media {
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border-hair);
+  background: var(--bg-deep);
+}
+
+.hub-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hub-card__art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border-hair);
+  background:
+    radial-gradient(80% 90% at 18% 20%, rgba(45, 212, 191, 0.16), transparent 55%),
+    radial-gradient(70% 85% at 95% 100%, rgba(34, 211, 238, 0.12), transparent 60%),
+    var(--surface-inset);
+}
+
+.hub-card__art .icon {
+  width: 64px;
+  height: 64px;
+  color: var(--accent);
+  opacity: 0.8;
+  stroke-width: 1.25;
+}
+
+/* Canvas has no gameplay capture in its repository yet. This is a typographic
+   colour panel built from the two halves its README describes, not a screenshot. */
+.hub-card__art--canvas {
+  display: block;
+  background:
+    radial-gradient(55% 55% at 50% 67%, rgba(255, 111, 60, 0.9) 0%, rgba(255, 147, 73, 0.5) 28%, transparent 68%),
+    linear-gradient(180deg, #0b2e3d 0%, #0d4753 32%, #14616a 47%, #163238 50%, #3e1115 50.5%, #1a0a0d 100%);
+}
+
+.hub-card__art--canvas::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 29%;
+  aspect-ratio: 1;
+  translate: -50% -52%;
+  border-radius: 50%;
+  background: radial-gradient(circle, #0b0908 0 57%, #ffbd72 58% 63%, #ff7d45 64% 69%, transparent 70%);
+  filter: blur(1px);
+  opacity: 0.95;
+}
+
+.hub-card__art--canvas::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(90deg, transparent 0 11px, rgba(94, 234, 212, 0.08) 11px 12px);
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.5), transparent 48%);
+  -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.5), transparent 48%);
+  opacity: 0.6;
+}
+
+.hub-card__art--canvas span {
+  position: absolute;
+  z-index: 1;
+  left: 20px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.hub-card__art--canvas span:first-child {
+  top: 18px;
+  color: var(--accent-text);
+}
+
+.hub-card__art--canvas span:last-child {
+  bottom: 18px;
+  color: #ffb19a;
+}
+
+.hub-card__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 14px;
+  padding: clamp(20px, 2.5vw, 30px);
+}
+
+.hub-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.hub-card__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.45rem, 1.2rem + 0.8vw, 1.9rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.018em;
+}
+
+.hub-card__body > p {
+  font-size: var(--fs-sm);
+  line-height: 1.62;
+  color: var(--muted);
+}
+
+.hub-card__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+  margin-top: auto;
+  padding-top: 6px;
+}
+
+.hub-card__links .link-arrow {
+  font-size: var(--fs-xs);
+}
+
+/* Nano Neon's shader-only renders, under its card. */
+.sky-renders {
+  margin-top: var(--gap);
+}
+
+.sky-renders__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.sky-renders__grid img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--r-md);
+  background: var(--bg-deep);
+}
+
+.page-note {
+  margin-top: clamp(36px, 5vw, 54px);
+}
+
+.page-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 26px;
+  margin-top: clamp(36px, 5vw, 54px);
+  padding-top: 26px;
+  border-top: 1px solid var(--border-hair);
+}
+
+.page-links .link-arrow {
+  font-size: var(--fs-sm);
+}
+
+.page-footnote {
+  max-width: 80ch;
+  margin-top: 22px;
+  font-size: var(--fs-xs);
+  line-height: 1.7;
+  color: var(--faint);
+}
+
+.page-footnote a {
+  color: var(--accent-text);
+  text-decoration: underline;
+  text-decoration-color: rgba(94, 234, 212, 0.4);
+  text-underline-offset: 3px;
+}
+
+/* ------------------------------------------------------------- skin gallery */
+
+.skin-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gap);
+}
+
+.skin-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--r-lg);
+  background: var(--surface-2);
+  color: inherit;
+  text-decoration: none;
+  transition:
+    border-color var(--dur) var(--ease),
+    transform var(--dur) var(--ease);
+}
+
+.skin-card:hover {
+  border-color: var(--accent-border);
+  transform: translateY(-3px);
+}
+
+.skin-card__media {
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--bg-deep);
+}
+
+.skin-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 500ms var(--ease-out);
+}
+
+.skin-card:hover .skin-card__media img {
+  transform: scale(1.025);
+}
+
+.skin-card__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 9px;
+  padding: 17px 20px 19px;
+}
+
+.skin-card__title {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.012em;
+}
+
+.skin-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 14px;
+  margin-top: auto;
+  padding-top: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.05em;
+  color: var(--faint);
+}
+
+.skin-card__meta span:first-child {
+  color: var(--accent-text);
+}
+
+.hub-card code,
+.page-head code,
+.skin-note code {
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: rgba(232, 233, 236, 0.06);
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  color: var(--text-2);
+}
+
+@media (max-width: 900px) {
+  .skin-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .hub-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hub-card--wide {
+    display: flex;
+  }
+
+  .hub-card--wide .hub-card__media,
+  .hub-card--wide .hub-card__art {
+    aspect-ratio: 16 / 9;
+    border-right: 0;
+    border-bottom: 1px solid var(--border-hair);
+  }
+
+  .sky-renders__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .skin-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

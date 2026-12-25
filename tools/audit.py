@@ -1,14 +1,17 @@
-"""Static audit of the landing page: broken local links, missing assets, stray ids.
+"""Static audit of the site: broken local links, missing assets, stray ids.
 
 Run from the repo root:  python tools/audit.py
 
+Scans index.html and every ``*/index.html`` page (the /scripts/, /skyboxes/ and
+/skins/ overviews).
+
 Checks
-  * every local `src` / `href` in index.html points at a file that exists
-  * every in-page `#anchor` points at an id that exists
+  * every local `src` / `href` points at a file that exists
+  * every `#anchor`, on the same page or another local page, points at an id that exists
   * every `url(...)` in the CSS points at a file that exists
   * every local stylesheet/script URL has a ?v=<sha256 prefix> that matches the file
   * every `<img>` that is not decorative has an `alt` attribute
-  * duplicate ids
+  * duplicate ids on a page
 
 Exit code 1 if anything is wrong, so it can be wired into CI later.
 """
@@ -22,8 +25,9 @@ import sys
 from html.parser import HTMLParser
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-INDEX = ROOT / "index.html"
-CSS = [ROOT / "assets" / "css" / "site.css", ROOT / "assets" / "css" / "fonts.css"]
+PAGES = [ROOT / "index.html", *sorted(ROOT.glob("*/index.html"))]
+CSS = sorted((ROOT / "assets" / "css").glob("*.css"))
+EXTERNAL = ("http://", "https://", "mailto:", "//", "data:")
 
 problems: list[str] = []
 
@@ -32,7 +36,7 @@ class Collector(HTMLParser):
     def __init__(self) -> None:
         super().__init__(convert_charrefs=True)
         self.ids: list[str] = []
-        self.refs: list[tuple[str, str, int]] = []  # (kind, value, line)
+        self.refs: list[tuple[str, str, int]] = []  # (attr, value, line)
         self.anchors: list[tuple[str, int]] = []
         self.images: list[tuple[bool, int]] = []  # (has_alt, line)
         self.assets: list[tuple[str, str, int]] = []  # (kind, href/src, line)
@@ -57,7 +61,7 @@ class Collector(HTMLParser):
                 continue
             if value.startswith("#"):
                 self.anchors.append((value[1:], line))
-            elif not value.startswith(("http://", "https://", "mailto:", "//", "data:")):
+            elif not value.startswith(EXTERNAL):
                 self.refs.append((attr, value, line))
 
         if tag == "link":
@@ -81,45 +85,76 @@ class Collector(HTMLParser):
             self._in_svg_symbol -= 1
 
 
+def page_path(target: pathlib.Path) -> pathlib.Path:
+    """Resolve a linked directory to its index.html so its anchors can be checked."""
+    if target.is_dir():
+        index = target / "index.html"
+        if index.is_file():
+            return index.resolve()
+    return target.resolve()
+
+
 def main() -> int:
-    html = INDEX.read_text(encoding="utf-8")
-    parser = Collector()
-    parser.feed(html)
-
-    duplicates = {i for i in parser.ids if parser.ids.count(i) > 1}
-    for dup in sorted(duplicates):
-        problems.append(f"duplicate id #{dup}")
-
-    known = set(parser.ids)
-    for anchor, line in parser.anchors:
-        if anchor and anchor not in known:
-            problems.append(f"index.html:{line}: #{anchor} has no matching id")
-
-    for attr, value, line in parser.refs:
-        target = (ROOT / value.split("?")[0].split("#")[0]).resolve()
-        if not target.exists():
-            problems.append(f"index.html:{line}: {attr}=\"{value}\" does not exist")
-
-    for has_alt, line in parser.images:
-        if not has_alt:
-            problems.append(f"index.html:{line}: <img> without alt")
-
-    # GitHub Pages puts max-age=600 on everything. A query-string version by content hash
-    # keeps a fresh HTML file from pairing with a stylesheet or script from an older deploy.
-    for kind, value, line in parser.assets:
-        if value.startswith(("http://", "https://", "//", "data:")):
+    parsed: dict[pathlib.Path, Collector] = {}
+    for page in PAGES:
+        if not page.is_file():
+            problems.append(f"missing page {page.relative_to(ROOT)}")
             continue
-        path_part, _, query = value.partition("?")
-        target = (ROOT / path_part).resolve()
-        if not target.exists():
-            continue  # already reported by the local-ref pass above
-        digest = hashlib.sha256(target.read_bytes()).hexdigest()[:12]
-        expected = f"v={digest}"
-        if query != expected:
-            problems.append(
-                f"index.html:{line}: {kind} {path_part} needs ?{expected} "
-                f"(the file changed or the version is missing)"
-            )
+        collector = Collector()
+        collector.feed(page.read_text(encoding="utf-8"))
+        parsed[page.resolve()] = collector
+
+    ids_by_page = {path: set(collector.ids) for path, collector in parsed.items()}
+    total_refs = total_anchors = total_images = total_ids = total_assets = 0
+
+    for page, collector in parsed.items():
+        label = page.relative_to(ROOT).as_posix()
+        total_refs += len(collector.refs)
+        total_anchors += len(collector.anchors)
+        total_images += len(collector.images)
+        total_ids += len(collector.ids)
+        total_assets += len(collector.assets)
+
+        duplicates = {i for i in collector.ids if collector.ids.count(i) > 1}
+        for dup in sorted(duplicates):
+            problems.append(f"{label}: duplicate id #{dup}")
+
+        for anchor, line in collector.anchors:
+            if anchor and anchor not in ids_by_page[page]:
+                problems.append(f"{label}:{line}: #{anchor} has no matching id")
+
+        for attr, value, line in collector.refs:
+            path_part, _, fragment = value.partition("#")
+            path_part = path_part.split("?")[0]
+            target = page_path((page.parent / path_part).resolve() if path_part else page)
+            if not target.exists():
+                problems.append(f'{label}:{line}: {attr}="{value}" does not exist')
+                continue
+            if fragment and target in ids_by_page and fragment not in ids_by_page[target]:
+                problems.append(
+                    f"{label}:{line}: {value} points at #{fragment}, which has no matching id"
+                )
+
+        for has_alt, line in collector.images:
+            if not has_alt:
+                problems.append(f"{label}:{line}: <img> without alt")
+
+        # GitHub Pages puts max-age=600 on everything. A query-string version by content hash
+        # keeps a fresh HTML file from pairing with a stylesheet or script from an older deploy.
+        for kind, value, line in collector.assets:
+            if value.startswith(EXTERNAL):
+                continue
+            path_part, _, query = value.partition("?")
+            target = (page.parent / path_part).resolve()
+            if not target.exists():
+                continue  # already reported by the local-ref pass above
+            digest = hashlib.sha256(target.read_bytes()).hexdigest()[:12]
+            expected = f"v={digest}"
+            if query != expected:
+                problems.append(
+                    f"{label}:{line}: {kind} {path_part} needs ?{expected} "
+                    f"(the file changed or the version is missing)"
+                )
 
     for stylesheet in CSS:
         if not stylesheet.exists():
@@ -149,9 +184,9 @@ def main() -> int:
         return 1
 
     print(
-        f"ok: {len(parser.refs)} local refs, {len(parser.anchors)} anchors, "
-        f"{len(parser.images)} images, {len(parser.ids)} ids, "
-        f"{len(parser.assets)} cache-busted assets"
+        f"ok: {len(parsed)} pages, {total_refs} local refs, {total_anchors} anchors, "
+        f"{total_images} images, {total_ids} ids, {total_assets} cache-busted assets, "
+        f"{len(CSS)} stylesheets"
     )
     return 0
 

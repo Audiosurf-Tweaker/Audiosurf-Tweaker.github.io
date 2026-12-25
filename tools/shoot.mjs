@@ -345,6 +345,7 @@ async function main() {
       ['d-08-safety.png', '#safety'],
       ['d-09-download.png', '#download'],
       ['d-10-faq.png', '#faq'],
+      ['d-11-library.png', '#library'],
     ]) {
       await section(file, selector);
     }
@@ -371,6 +372,7 @@ async function main() {
     await elementShot('e-d3d-profiler-shot.png', '#direct3d .d3d-profiler-shot');
     await elementShot('e-d3d-note.png', '#direct3d .d3d-note');
     await elementShot('e-d3d-approval-shot.png', '#direct3d .d3d-approval-shot');
+    await elementShot('e-library.png', '#library .kinds');
     // The accordion closes the previous answer, so each capture follows its own click.
     for (const index of [1, 3, 5, 7]) {
       await click(`.faq__item:nth-child(${index}) summary`);
@@ -396,6 +398,24 @@ async function main() {
     await scrollTo(null);
     await click('.nav-toggle');
     await screenshot('x-03-mobile-menu.png');
+
+    // ------------------------------------------------------------ hub pages
+    await viewport(1440, 900);
+    for (const slug of ['scripts', 'skyboxes', 'skins']) {
+      console.log(`hub ${slug} 1440x900`);
+      await navigate(`${BASE}${slug}/`);
+      await checkErrors();
+      await fullPage(`full-${slug}-desktop.png`);
+      await section(`h-${slug}-desktop.png`, null, 0);
+    }
+
+    await viewport(390, 844);
+    for (const slug of ['scripts', 'skyboxes', 'skins']) {
+      console.log(`hub ${slug} 390x844`);
+      await navigate(`${BASE}${slug}/`);
+      await fullPage(`full-${slug}-mobile.png`);
+      await section(`h-${slug}-mobile.png`, null, 0);
+    }
   } finally {
     chrome.kill();
     await rm(PROFILE, { recursive: true, force: true }).catch(() => {});

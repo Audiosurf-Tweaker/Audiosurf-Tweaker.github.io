@@ -1343,6 +1343,21 @@ html.is-menu-open body {
   background: var(--surface-3);
 }
 
+.kind--link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.kind--link:hover .link-arrow {
+  color: var(--accent);
+}
+
+.kind--link .link-arrow {
+  margin-top: auto;
+  padding-top: 18px;
+  font-size: var(--fs-xs);
+}
+
 .kind__head {
   display: flex;
   align-items: center;
